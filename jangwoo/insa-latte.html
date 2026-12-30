@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장우 자기소개</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #dce8ff;
+    --line: #c5d7fb;
+    --ink: #1b2a6b;
+    --blue: #3355ff;
+    --pink: #ff9ccb;
+    --yellow: #ffe04a;
+    --green: #a5e887;
+    --white: #fff;
+    --display: "Bagel Fat One", "Malgun Gothic", sans-serif;
+    --hand: "Gaegu", "Malgun Gothic", cursive;
+    --body: "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    color: var(--ink);
+    font: 400 17px/1.7 var(--body);
+    font-synthesis: none;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--paper);
+  }
+  .wrap { max-width: 1088px; margin: auto; padding: 72px 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; }
+  h2 { font-size: clamp(32px, 5vw, 46px); margin-bottom: 28px; }
+  ul { list-style: none; padding: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .hand { font: 700 24px/1.3 var(--hand); }
+  .todo { opacity: .75; border-bottom: 2px dashed currentColor; }
+
+  /* 첫 화면: 라떼아트 컵 */
+  .hero {
+    min-height: min(100vh, 820px);
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 540px);
+    align-items: center;
+    gap: 32px;
+    padding-block: 32px;
+  }
+  h1 { font-size: clamp(64px, 11vw, 128px); line-height: 1; color: var(--blue); }
+  h1 span { display: block; }
+  h1 .hi { font-size: .5em; color: var(--ink); margin-bottom: .15em; }
+  .intro { font-size: 20px; margin-top: 28px; }
+  .bar { text-align: center; }
+  #cup {
+    display: block; width: 100%; aspect-ratio: 1; margin: auto;
+    clip-path: circle(49.5%); touch-action: none; cursor: crosshair;
+  }
+  .bar .hand { margin: 14px 0; }
+  .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .tools button {
+    min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px;
+    background: var(--white); font-weight: 600;
+  }
+  .tools button:hover { background: var(--yellow); }
+
+  /* 라떼 사진 */
+  .lattes { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+  .lattes li { position: relative; min-height: 240px; border-radius: 28px; overflow: hidden; background: var(--c); }
+  .lattes li:first-child { grid-row: span 2; }
+  .lattes img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; }
+  .empty svg { width: 110px; }
+  .lattes .cap {
+    position: absolute; left: 14px; bottom: 14px; padding: 4px 14px; border-radius: 18px;
+    background: var(--white); font: 700 20px/1.4 var(--hand);
+  }
+
+  /* 주문 + 영수증 */
+  .order { background: var(--yellow); }
+  .order .wrap { display: grid; grid-template-columns: 1fr 370px; gap: 64px; align-items: center; }
+  .round { margin-bottom: 16px; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vs button {
+    min-height: 88px; padding: 12px; border: 3px solid var(--ink); border-radius: 22px;
+    background: var(--white); font: 700 clamp(20px, 3.4vw, 28px)/1.2 var(--display);
+    transition: transform .15s, background .15s;
+  }
+  .vs button:hover { background: #fff7cc; }
+  .vs button:active { transform: scale(.97); }
+  .vs button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .result { min-height: 36px; padding-top: 4px; }
+  .shadow { filter: drop-shadow(0 12px 14px rgb(27 42 107 / .22)); rotate: 1.5deg; }
+  .receipt {
+    background: var(--white); padding: 34px 28px 48px;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+  }
+  .receipt h2 { font-size: 32px; text-align: center; margin-bottom: 18px; }
+  .receipt dl { border-top: 2px dashed var(--ink); padding: 12px 0; }
+  .receipt dl div { display: flex; justify-content: space-between; gap: 20px; padding: 4px 0; }
+  .receipt dt { flex: none; }
+  .receipt dd { font-weight: 600; text-align: right; }
+  .mycup { display: flex; align-items: center; gap: 16px; border-top: 2px dashed var(--ink); padding-top: 16px; }
+  .mycup canvas { width: 96px; height: 96px; flex: none; }
+
+  /* 네컷 + 요즘 빠진 것 */
+  .me { position: relative; display: grid; grid-template-columns: 260px 1fr; gap: 88px; align-items: center; }
+  .booth { text-align: center; }
+  .strip {
+    background: var(--frame, var(--blue)); padding: 12px 12px 14px; display: grid; gap: 9px;
+    transform: rotate(-3deg); box-shadow: 0 14px 28px rgb(27 42 107 / .22); transition: background .25s;
+  }
+  .cut { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+  .cut svg, .cut img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .strip p { font: 700 20px/1.3 var(--display); color: var(--caption, #fff); }
+  .frames { display: flex; justify-content: center; gap: 4px; margin: 26px 0 8px; }
+  .frames button { width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; border-radius: 50%; }
+  .frames button::before {
+    content: ""; width: 28px; height: 28px; border-radius: 50%; background: var(--c); border: 3px solid var(--white);
+  }
+  .frames button[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--ink); }
+  .likes li { padding: 24px 0; border-top: 3px solid var(--ink); }
+  .likes h3 { font-size: 34px; }
+  .likes p { font-size: 20px; }
+
+  .sticker {
+    --w: 76px; position: absolute; z-index: 2; width: var(--w); cursor: grab; touch-action: none; user-select: none;
+    left: min(var(--x), 100% - var(--w)); top: min(var(--y), 100% - var(--w));
+    filter: drop-shadow(0 3px 4px rgb(27 42 107 / .25));
+  }
+  .sticker:active { cursor: grabbing; }
+  .sticker svg { display: block; width: 100%; overflow: visible; }
+  .sticker svg > :first-child { stroke: #fff; stroke-width: 9; stroke-linejoin: round; paint-order: stroke; }
+  .heart { --x: 25%; --y: 10%; rotate: 12deg; }
+  .star { --x: 26%; --y: 44%; rotate: -10deg; }
+  .clover { --x: 0%; --y: 72%; rotate: 8deg; }
+
+  footer { background: var(--blue); color: #fff; padding: 64px 24px; text-align: center; }
+  footer h2 { margin-bottom: 14px; }
+  footer a { color: inherit; font-size: 20px; font-weight: 600; text-underline-offset: 5px; }
+  footer :focus-visible { outline-color: var(--yellow); }
+
+  @media (max-width: 820px) {
+    .wrap { padding-block: 56px; }
+    .hero { grid-template-columns: 1fr; min-height: 0; gap: 24px; padding-block: 40px; }
+    .intro { font-size: 18px; margin-top: 18px; }
+    #cup { width: min(84%, 420px); }
+    .order .wrap, .me { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .strip { grid-template-columns: 1fr 1fr; max-width: 340px; margin: auto; }
+    .strip p { grid-column: 1 / -1; }
+    .sticker { --w: 58px; }
+    .heart { --x: 82%; --y: 3%; }
+    .star { --x: 43%; --y: 16%; }
+    .clover { --x: 0%; --y: 32%; }
+  }
+  @media (max-width: 520px) {
+    .lattes { grid-template-columns: 1fr; }
+    .lattes li:first-child { min-height: 320px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1><span class="hi">안녕, 나는</span><span data-me="name"></span></h1>
+      <p class="intro" data-me="intro"></p>
+    </div>
+    <div class="bar">
+      <canvas id="cup" width="1000" height="1000" role="img" aria-label="위에서 본 커피잔. 누르면 우유가 부어지고 끌면 무늬가 생깁니다."></canvas>
+      <p class="hand">꾹 누르면 우유가 부어지고, 그으면 무늬가 생겨요</p>
+      <div class="tools">
+        <button type="button" id="btnHeart">하트 보기</button>
+        <button type="button" id="btnTulip">튤립 보기</button>
+        <button type="button" id="btnReset">새 잔</button>
+        <button type="button" id="btnSave">사진 저장</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>진짜로 내가 만든 라떼</h2>
+    <ul class="lattes" id="lattes"></ul>
+  </section>
+
+  <section class="order">
+    <div class="wrap">
+      <div>
+        <h2>취향을 주문해 주세요</h2>
+        <div id="game"></div>
+      </div>
+      <div class="shadow">
+        <div class="receipt">
+          <h2><span data-me="name"></span> 영수증</h2>
+          <dl id="profile"></dl>
+          <dl id="picks"></dl>
+          <div class="mycup">
+            <canvas id="mini" width="240" height="240" role="img" aria-label="위에서 만든 라떼"></canvas>
+            <p class="hand">위에서 만든 라떼도<br>같이 나왔어요</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="me" id="me">
+      <div class="booth">
+        <div class="strip" id="strip"></div>
+        <div class="frames" id="frames" role="group" aria-label="네컷 프레임 색"></div>
+        <p class="hand">스티커를 끌어서 꾸며주세요</p>
+      </div>
+      <div>
+        <h2>요즘 빠진 것</h2>
+        <ul class="likes" id="likes"></ul>
+      </div>
+      <div class="sticker heart" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path fill="#ff9ccb" d="M50 88C20 66 6 50 10 31 14 12 38 8 50 28 62 8 86 12 90 31 94 50 80 66 50 88Z"/><path d="M25 32q4-10 14-8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="sticker star" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path fill="#ffe04a" d="M50 8 62 36 92 39 69 59 76 89 50 73 24 89 31 59 8 39 38 36Z"/><g fill="#1b2a6b"><circle cx="41" cy="50" r="4"/><circle cx="59" cy="50" r="4"/></g><path d="M43 60q7 7 14 0" fill="none" stroke="#1b2a6b" stroke-width="4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="sticker clover" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path fill="#a5e887" d="M50 50C20 45 18 12 36 12 46 12 50 22 50 28 50 22 54 12 64 12 82 12 80 45 50 50 80 45 94 60 84 74 74 86 56 74 50 50 44 74 26 86 16 74 6 60 20 45 50 50Z"/><path d="M50 50q2 24 12 38" fill="none" stroke="#4f9e35" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <h2>다음엔 진짜 라떼로 만나요</h2>
+  <div id="contact"></div>
+</footer>
+
+<script>
+/* ===== 여기만 고치면 됩니다. 빈칸("")은 화면에 "작성 예정"으로 나와요. ===== */
+const ME = {
+  name: "장우",
+  intro: "라떼아트가 취미예요. 한 잔 만들면서 천천히 알아가요.",
+
+  // 라떼아트 사진: 이 파일과 같은 폴더에 아래 이름으로 넣으면 자동으로 나와요.
+  // caption은 사진 위에 붙는 한 줄 설명 (비우면 안 나와요)
+  lattes: [
+    { photo: "latte1.jpg", caption: "" },
+    { photo: "latte2.jpg", caption: "" },
+    { photo: "latte3.jpg", caption: "" }
+  ],
+
+  // 네컷 사진. 예: "me1.jpg" (비우면 캐릭터가 나와요)
+  photos: ["", "", "", ""],
+
+  profile: {
+    "생일": "",
+    "MBTI": "",
+    "사는 곳": "",
+    "하는 일": "",
+    "취미": "라떼아트",
+    "한마디": ""
+  },
+  likes: [
+    { title: "노래", text: "" },
+    { title: "음식", text: "" },
+    { title: "콘텐츠", text: "" }
+  ],
+
+  // mine: 내 선택. 0은 왼쪽, 1은 오른쪽, null은 비공개
+  game: [
+    { a: "얼죽아", b: "뜨아", mine: null },
+    { a: "부먹", b: "찍먹", mine: null },
+    { a: "계획형 여행", b: "즉흥 여행", mine: null }
+  ],
+  instagram: ""                    // @ 없이 아이디만
+};
+/* ===== 여기까지 ===== */
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+const orTodo = v => v ? el("span", v) : el("span", "작성 예정", "todo");
+const line = (key, value) => {
+  const row = el("div"), dd = el("dd");
+  dd.append(value);
+  row.append(el("dt", key), dd);
+  return row;
+};
+/* 사진 파일이 아직 없으면 뒤에 깔린 그림이 그대로 보이게 */
+const photo = (src, alt) => {
+  const img = el("img");
+  img.alt = alt;
+  img.onerror = () => img.remove();
+  img.src = src;
+  return img;
+};
+
+document.title = ME.name + " 자기소개";
+document.querySelectorAll("[data-me]").forEach(n => n.textContent = ME[n.dataset.me]);
+
+/* ---------- 라떼아트 ----------
+   우유 방울이 커지면 주변 무늬를 같은 넓이만큼 밀어내고(마블링),
+   그으면 손끝 주변만 끌려간다. 좌표는 500 x 500 기준. */
+const cup = $("cup"), ctx = cup.getContext("2d");
+const C = 250, R = 176, MILK = "#fff6e6", COFFEE = "#a85f2c";
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let blobs = [], run = 0;
+
+function refine(b) {
+  const out = [];
+  b.p.forEach((a, i) => {
+    const n = b.p[(i + 1) % b.p.length], d = Math.hypot(n[0] - a[0], n[1] - a[1]);
+    if (d < .7 && b.p.length > 60) return;
+    out.push(a);
+    if (d > 5 && b.p.length < 1500) out.push([(a[0] + n[0]) / 2, (a[1] + n[1]) / 2]);
+  });
+  b.p = out;
+}
+function newBlob(x, y, milk) {
+  const p = Array.from({ length: 72 }, (_, i) => {
+    const t = i / 72 * Math.PI * 2;
+    return [x + Math.cos(t), y + Math.sin(t)];
+  });
+  blobs.push({ milk, p });
+  if (blobs.length > 50) blobs.shift();
+}
+function grow(x, y, area) {
+  for (const b of blobs) {
+    for (const q of b.p) {
+      const dx = q[0] - x, dy = q[1] - y, d = Math.hypot(dx, dy) || .01;
+      const k = Math.sqrt(d * d + area) / d;
+      q[0] = x + dx * k;
+      q[1] = y + dy * k;
+    }
+    refine(b);
+  }
+}
+function drag(x0, y0, x1, y1) {
+  const steps = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 4);
+  const mx = (x1 - x0) / steps, my = (y1 - y0) / steps;
+  for (let s = 0; s < steps; s++) {
+    const x = x0 + mx * s, y = y0 + my * s;
+    for (const b of blobs) for (const q of b.p) {
+      const k = .68 * Math.exp(-((q[0] - x) ** 2 + (q[1] - y) ** 2) / 420);
+      q[0] += mx * k;
+      q[1] += my * k;
+    }
+  }
+  blobs.forEach(refine);
+}
+function draw() {
+  const disc = (r, fill) => { ctx.beginPath(); ctx.arc(C, C, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); };
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.clearRect(0, 0, 500, 500);
+  disc(247, "#ff9ccb");
+  disc(226, "#ffb3d7");
+  ctx.save();
+  ctx.translate(C, C);
+  ctx.rotate(-.6);
+  ctx.lineWidth = 17;
+  ctx.strokeStyle = "#fff";
+  ctx.strokeRect(180, -19, 48, 38);
+  ctx.restore();
+  disc(194, "#fff");
+  disc(182, "#dfe6fa");
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(C, C, R, 0, 7);
+  ctx.clip();
+  ctx.fillStyle = COFFEE;
+  ctx.fillRect(0, 0, 500, 500);
+  for (const b of blobs) {
+    ctx.beginPath();
+    b.p.forEach((q, i) => {
+      const n = b.p[(i + 1) % b.p.length], hx = (q[0] + n[0]) / 2, hy = (q[1] + n[1]) / 2;
+      i ? ctx.quadraticCurveTo(q[0], q[1], hx, hy) : ctx.moveTo(hx, hy);
+    });
+    ctx.closePath();
+    ctx.fillStyle = b.milk ? MILK : COFFEE;
+    ctx.fill();
+  }
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(C, C, R - 3, 0, 7);
+  ctx.lineWidth = 7;
+  ctx.strokeStyle = "rgb(110 52 18 / .45)";
+  ctx.stroke();
+  const m = $("mini").getContext("2d");
+  m.clearRect(0, 0, 240, 240);
+  m.drawImage(cup, 0, 0, 240, 240);
+}
+
+/* 자동 시연: 단계 목록을 프레임마다 실행. 직접 만지면 바로 멈춘다. */
+const pour = (x, y, area) => {
+  const n = Math.max(4, Math.round(area / 420));
+  return [
+    () => newBlob(x, y, false), ...Array(4).fill(() => grow(x, y, 230)),
+    () => newBlob(x, y, true), ...Array(n).fill(() => grow(x, y, area / n))
+  ];
+};
+const pull = (y0, y1) => Array.from({ length: 24 }, (_, i) => {
+  const h = (y1 - y0) / 24;
+  return () => drag(C, y0 + h * i, C, y0 + h * (i + 1));
+});
+const HEART = [...pour(C, 225, 2600), ...pour(C, 225, 2600), ...pour(C, 225, 2600), ...pour(C, 225, 3400), ...pull(95, 385)];
+const TULIP = [...pour(C, 185, 3200), ...pour(C, 245, 2800), ...pour(C, 295, 2400), ...pour(C, 335, 1500), ...pull(85, 400)];
+function play(steps) {
+  const id = ++run;
+  blobs = [];
+  if (calm) { steps.forEach(f => f()); return draw(); }
+  let i = 0;
+  (function tick() {
+    if (id !== run) return;
+    steps[i++]();
+    draw();
+    if (i < steps.length) requestAnimationFrame(tick);
+  })();
+}
+
+const at = e => {
+  const r = cup.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * 500, (e.clientY - r.top) / r.height * 500];
+};
+let last = null, start = null, pouring = false;
+cup.onpointerdown = e => {
+  const [x, y] = at(e);
+  if (e.button || Math.hypot(x - C, y - C) > R) return;
+  cup.setPointerCapture(e.pointerId);
+  const id = ++run;
+  last = start = [x, y];
+  pouring = true;
+  let frame = 0;
+  (function tick() {
+    if (id !== run || !pouring) return;
+    // 잠깐 기다려서 "누르기"와 "긋기"를 구분한다
+    if (frame === 7) newBlob(x, y, false);
+    if (frame > 7 && frame < 12) grow(x, y, 230);
+    if (frame === 12) newBlob(x, y, true);
+    if (frame > 12 && frame < 130) grow(x, y, 130);
+    frame++;
+    draw();
+    requestAnimationFrame(tick);
+  })();
+};
+cup.onpointermove = e => {
+  if (!last) return;
+  const p = at(e);
+  if (pouring && Math.hypot(p[0] - start[0], p[1] - start[1]) < 9) return;
+  pouring = false;
+  if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1) return;
+  drag(...last, ...p);
+  last = p;
+  draw();
+};
+cup.onpointerup = cup.onpointercancel = () => { last = null; pouring = false; };
+cup.oncontextmenu = e => e.preventDefault();
+
+$("btnHeart").onclick = () => play(HEART);
+$("btnTulip").onclick = () => play(TULIP);
+$("btnReset").onclick = () => { run++; blobs = []; draw(); };
+$("btnSave").onclick = () => cup.toBlob(file => {
+  const a = el("a");
+  a.href = URL.createObjectURL(file);
+  a.download = "my-latte.png";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+play(HEART);
+
+/* ---------- 라떼 사진 ---------- */
+const slotColors = ["#ff9ccb", "#fff", "#a5e887"];
+ME.lattes.forEach(({ photo: src, caption }, i) => {
+  const li = el("li"), empty = el("div", "", "empty");
+  li.style.setProperty("--c", slotColors[i % 3]);
+  empty.innerHTML = `<svg viewBox="0 0 110 90" aria-hidden="true"><path d="M80 32h10a14 14 0 0 1 0 28H78" fill="none" stroke="#1b2a6b" stroke-width="7"/><path d="M12 22h70v26a30 30 0 0 1-30 30H42a30 30 0 0 1-30-30Z" fill="#fff" stroke="#1b2a6b" stroke-width="5" stroke-linejoin="round"/><path d="M47 62C34 52 31 46 33 40c2-6 11-7 14 0 3-7 12-6 14 0 2 6-1 12-14 22Z" fill="#a85f2c"/></svg>`;
+  empty.append(el("span", src + " 자리", "hand"));
+  li.append(empty);
+  const img = photo(src, caption || `${ME.name}의 라떼아트 ${i + 1}`);
+  img.onload = () => empty.remove();
+  li.append(img);
+  if (caption) li.append(el("p", caption, "cap"));
+  $("lattes").append(li);
+});
+
+/* ---------- 영수증 + 취향 주문 ---------- */
+for (const [key, value] of Object.entries(ME.profile)) $("profile").append(line(key, orTodo(value)));
+
+const picks = ME.game.map(() => null);
+function drawPicks() {
+  $("picks").replaceChildren(...ME.game.map((g, i) =>
+    line("손님 선택 " + (i + 1), picks[i] === null ? "고르는 중" : [g.a, g.b][picks[i]])));
+  const open = ME.game.filter(g => g.mine !== null).length;
+  if (open && !picks.includes(null)) {
+    const same = ME.game.filter((g, i) => g.mine === picks[i]).length;
+    $("picks").append(line("통한 취향", `${open}개 중 ${same}개`));
+  }
+}
+drawPicks();
+
+ME.game.forEach(({ a, b, mine }, n) => {
+  const round = el("div", "", "round"), vs = el("div", "", "vs"), result = el("p", "", "result hand");
+  vs.setAttribute("role", "group");
+  vs.setAttribute("aria-label", `${a} 또는 ${b}`);
+  result.setAttribute("aria-live", "polite");
+  [a, b].forEach((label, i) => {
+    const btn = el("button", label);
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", false);
+    btn.onclick = () => {
+      [...vs.children].forEach(x => x.setAttribute("aria-pressed", x === btn));
+      picks[n] = i;
+      drawPicks();
+      result.textContent = mine === null ? "내 선택은 아직 비밀이에요"
+        : mine === i ? "통했다! 나도 이거예요" : `아쉽다, 나는 ${[a, b][mine]}!`;
+    };
+    vs.append(btn);
+  });
+  round.append(vs, result);
+  $("game").append(round);
+});
+
+/* ---------- 네컷 ---------- */
+const S = 'fill="none" stroke="#1b2a6b" stroke-width="4" stroke-linecap="round"';
+const faces = [
+  ["#ffe04a", `<circle cx="64" cy="58" r="4"/><circle cx="86" cy="58" r="4"/><path d="M67 70q8 8 16 0" ${S}/>`],
+  ["#ff9ccb", `<path d="M59 59l9-3M82 58q4-6 9 0M68 70h14" ${S}/><path d="M112 84V60M112 62l-8-15M112 62l9-15" ${S} stroke-width="7"/>`],
+  ["#a5e887", `<path d="M59 60q5-8 10 0M81 60q5-8 10 0" ${S}/><path d="M65 67h20q-2 14-10 14t-10-14Z"/>`],
+  ["#b9c9ff", `<path d="M54 53h18v9q-9 6-18 0ZM78 53h18v9q-9 6-18 0ZM70 55h10"/><path d="M68 73q9 4 15-3" ${S}/>`]
+];
+faces.forEach(([bg, face], i) => {
+  const cut = el("div", "", "cut");
+  cut.innerHTML = `<svg viewBox="0 0 150 100" aria-hidden="true"><path fill="${bg}" d="M0 0h150v100H0z"/>
+    <path fill="#3355ff" d="M36 100q4-19 39-19t39 19Z"/><circle cx="75" cy="60" r="29" fill="#ffe3cf"/>
+    <path fill="#1b2a6b" d="M45 58Q41 23 75 23T105 58Q99 44 89 42 70 47 56 42 48 46 45 58Z"/>
+    <g fill="#1b2a6b">${face}</g><g fill="#ff9ccb"><circle cx="55" cy="68" r="4"/><circle cx="95" cy="68" r="4"/></g></svg>`;
+  if (ME.photos[i]) cut.append(photo(ME.photos[i], `${ME.name} 사진 ${i + 1}`));
+  $("strip").append(cut);
+});
+$("strip").append(el("p", ME.name + "네컷"));
+
+[["파랑", "#3355ff", "#fff"], ["분홍", "#ff9ccb", "#1b2a6b"], ["노랑", "#ffe04a", "#1b2a6b"], ["남색", "#1b2a6b", "#fff"]]
+  .forEach(([name, color, caption], i) => {
+    const b = el("button");
+    b.type = "button";
+    b.style.setProperty("--c", color);
+    b.setAttribute("aria-label", name);
+    b.setAttribute("aria-pressed", i === 0);
+    b.onclick = () => {
+      $("strip").style.setProperty("--frame", color);
+      $("strip").style.setProperty("--caption", caption);
+      [...$("frames").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    };
+    $("frames").append(b);
+  });
+
+ME.likes.forEach(({ title, text }) => {
+  const li = el("li"), p = el("p");
+  p.append(orTodo(text));
+  li.append(el("h3", title), p);
+  $("likes").append(li);
+});
+
+if (ME.instagram) {
+  const link = el("a", "인스타그램 @" + ME.instagram);
+  link.href = "https://www.instagram.com/" + encodeURIComponent(ME.instagram);
+  $("contact").append(link);
+} else {
+  $("contact").append("인스타그램 ", orTodo(""));
+}
+
+/* 스티커 끌기 */
+document.querySelectorAll(".sticker").forEach(s => {
+  let dx, dy;
+  s.onpointerdown = e => {
+    s.setPointerCapture(e.pointerId);
+    dx = e.clientX - s.offsetLeft;
+    dy = e.clientY - s.offsetTop;
+  };
+  s.onpointermove = e => {
+    if (!s.hasPointerCapture(e.pointerId)) return;
+    const box = $("me");
+    s.style.setProperty("--x", Math.max(0, (e.clientX - dx) / box.clientWidth * 100) + "%");
+    s.style.setProperty("--y", Math.max(0, (e.clientY - dy) / box.clientHeight * 100) + "%");
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장우 자기소개</title>
+<link rel="icon" href="cat/face.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap" rel="stylesheet">
+<style>
+  @view-transition { navigation: auto; }
+  :root {
+    --ink: #161616;
+    --red: #ff4a1c;
+    --pink: #ffd22e;
+    --blush: #fff4c9;
+    --display: Jua, "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    background: #dcdad4;
+    color: var(--ink); overflow-x: clip;
+    font: 400 18px/1.7 "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  h1, h2, h3 { font-family: "Bagel Fat One", var(--display); font-weight: 400; line-height: 1.15; }
+  h1 { font-size: clamp(46px, 6.4vw, 92px); }
+  h2 { font-size: clamp(36px, 4.4vw, 60px); margin-bottom: 28px; }
+  ul { list-style: none; padding: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
+  .todo { color: #6b6b6b; border-bottom: 2px dashed #a5a5a5; }
+
+  .page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5vw; max-width: 1360px; margin: auto; padding: 0 4vw; }
+
+  /* 옷 벗는 고양이 (왼쪽에 고정) */
+  .side { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; }
+  #cat {
+    position: relative; flex: 0 1 780px; min-height: 0; aspect-ratio: 984 / 1280; max-width: 100%;
+    padding: 0; border: 0; background: none;
+  }
+  #cat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  /* 발바닥 버튼: 인사 다시 받기 */
+  .paw { position: fixed; left: 24px; top: 20px; z-index: 6; display: grid; justify-items: center; gap: 3px; color: var(--ink); text-decoration: none; font: 400 17px/1.2 var(--display); }
+  .paw svg { display: block; width: 68px; transform: rotate(-8deg); transition: transform .2s; }
+  .paw .toes { transform-origin: 60px 60px; transition: transform .2s; }
+  .paw:hover svg { animation: wave .5s ease-in-out infinite; }
+  .paw:hover .toes { transform: scale(1.07); }
+  .paw:active svg { animation: none; transform: scale(.85); }
+  @keyframes wave { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(12deg); } }
+  /* 한 장짜리 그림을 꼬리·몸·머리로 나눠서 따로 움직인다 */
+  .stage { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; }
+  .stage > * { grid-area: 1 / 1; }
+  .floor { width: min(100cqw, 76.875cqh); aspect-ratio: 984 / 1280; overflow: visible; }
+  .bulbs circle { animation: bulb .96s steps(1) infinite; }
+  .bulbs .odd { animation-delay: -.48s; }
+  @keyframes bulb { 50% { fill: #fff; } }
+  .dancer { position: relative; width: min(100cqw, 76.875cqh); aspect-ratio: 984 / 1280; transform-origin: 44% 98%; }
+  .head { position: absolute; inset: 0; }
+  .wink, .shut { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+  .squint .wink, .bare:not(.squint) .shut { visibility: visible; }
+  .squint #blush { opacity: 1 !important; }
+  .tail { clip-path: polygon(0 54%, 12% 54%, 20.2% 64.6%, 22.4% 68.9%, 29.5% 69%, 29.5% 75%, 0 75%); transform-origin: 28% 72%; animation: wag 1.15s ease-in-out infinite; }
+  .body { clip-path: polygon(19% 38.4%, 100% 38.4%, 100% 100%, 29% 100%, 29% 70.6%, 21% 70.3%, 19% 65.5%); }
+  .head { clip-path: polygon(18% 5%, 70% 5%, 70% 38%, 60% 37.5%, 55% 39.3%, 50% 40.2%, 38% 40.2%, 33% 39.3%, 28% 37.5%, 18% 38%); transform-origin: 44% 38%; }
+  @keyframes wag { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(9deg); } }
+  .notes i {
+    position: absolute; left: 72%; top: 26%; opacity: 0; font: normal 400 clamp(26px, 3.4vw, 46px)/1 var(--display); color: var(--red);
+  }
+  .notes i:nth-child(2) { left: 8%; top: 30%; color: var(--pink); }
+  .notes i:nth-child(3) { left: 80%; top: 40%; color: var(--ink); }
+  .notes { opacity: 0; transition: opacity .4s; }
+  .dance .notes { opacity: 1; }
+  .notes i { animation: note 1.2s ease-out infinite; }
+  .notes i:nth-child(2) { animation-delay: .4s; }
+  .notes i:nth-child(3) { animation-delay: .8s; }
+  @keyframes note { 0% { opacity: 0; transform: translateY(40%) rotate(-12deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-170%) rotate(16deg); } }
+  #cat .wear { transition: transform .9s cubic-bezier(.25, .7, .4, 1), opacity .3s; }
+  #cat .wear.off { opacity: 0; transition-delay: 0s, .5s; }
+  #cat .bow { transform-origin: 44% 43%; }
+  #cat .bow.off { transform: translate(-34%, 19%) rotate(-400deg); }
+  #cat .jacket { transform-origin: 44% 54%; }
+  #cat .jacket.off { transform: translate(44%, 23%) rotate(150deg); }
+  #cat .shirt { transform-origin: 44% 54%; }
+  #cat .shirt.off { transform: translate(-46%, 21%) rotate(-130deg); }
+  #cat .pants { transform-origin: 44% 77%; }
+  #cat .pants.off { transform: translate(46%, 15%) rotate(170deg); }
+  #blush { opacity: 0; transition: opacity .3s; }
+  #say:empty { display: none; }
+  #say {
+    position: absolute; left: 66%; top: 3%; width: max-content; max-width: 40%; padding: 10px 18px;
+    border: 4px solid var(--ink); border-radius: 26px; background: #fff;
+    font: 400 clamp(17px, 1.7vw, 23px)/1.3 var(--display); text-align: left;
+  }
+  #say::after {
+    content: ""; position: absolute; left: 16px; bottom: -20px; width: 26px; height: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M2 0C4 9 3 15 0 21 10 19 19 11 22 0' fill='%23fff' stroke='%23161616' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat;
+  }
+  .rack { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .rack a {
+    min-height: 44px; padding: 0 16px; display: flex; align-items: center; border-radius: 22px;
+    color: var(--ink); font-family: var(--display); font-size: 19px; text-decoration: none;
+  }
+  .rack a:hover { background: var(--blush); }
+  .rack a.on { background: var(--ink); color: #fff; }
+
+  /* 여백에서 쉬는 깜냥이들 */
+  .pal { display: block; overflow: visible; }
+  .pal * { transform-box: view-box; }
+  .nap { width: min(440px, 92%); margin: 64px 0 0 auto; }
+  .churu { width: min(290px, 74%); margin: 44px auto 0; }
+  .peek { width: 150px; flex: none; margin: 0 5% -7px 0; position: relative; z-index: 1; }
+  .music { width: 100%; }
+  .eater { width: 170px; margin: 14px auto 10px; }
+  .eater .red, .eater .ouch, .eater .mouth { opacity: 0; }
+  .eater .red { transition: opacity .35s; }
+  .eater .mouth { transform-origin: 100px 118px; transform: scaleY(.2); transition: transform .12s; }
+  .eater.open .mouth { opacity: 1; transform: none; }
+  .eater.hot .red { opacity: .85; }
+  .eater.hot .ouch { opacity: 1; }
+  .eater.hot .eyes { opacity: 0; }
+  .flop { width: min(480px, 100%); margin-top: 56px; }
+  .pal .swish { animation: swish 2.4s ease-in-out infinite; }
+  .pal .blink { animation: blink 4s infinite; }
+  .pal .lick { animation: lick .7s ease-in-out infinite; }
+  .pal .munch { animation: munch .7s ease-in-out infinite; }
+  .pal .beat { animation: beat 1s ease-in-out infinite; }
+  .pal .rise { animation: rise 2.4s ease-in infinite; }
+  .pal .late { animation-delay: 1.2s; }
+  .pal .paddle { animation: paddle 1.8s ease-in-out infinite; }
+  .pal .pop { animation: pop 5s ease-in-out infinite; }
+  @keyframes swish { 50% { transform: rotate(-9deg); } }
+  @keyframes blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
+  @keyframes lick { 50% { transform: scaleY(.45); } }
+  @keyframes munch { 50% { transform: translateY(4px) rotate(2deg); } }
+  @keyframes beat { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(4px); } }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(14px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px); } }
+  @keyframes paddle { 50% { transform: rotate(10deg); } }
+  @keyframes pop { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: translateY(46px); } }
+
+  /* 오른쪽 이야기 */
+  .part > :not(.st) { position: relative; z-index: 1; }
+  .part { position: relative; min-height: 100svh; padding: 90px 0; display: flex; flex-direction: column; justify-content: center; }
+  .lead { font: 400 clamp(23px, 2.4vw, 32px)/1.5 var(--display); margin-top: 26px; }
+
+  #profile {
+    position: relative; z-index: 1; max-width: 560px; padding: 26px 30px 44px; background: #fffdf6; transform: rotate(-1.2deg);
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+  }
+  #profile::before { content: "KKAMNYANG COFFEE\A ORDER NO.0422"; white-space: pre; display: block; padding-bottom: 16px; text-align: center; font: 600 17px/1.5 "IBM Plex Mono", Consolas, monospace; }
+  #profile::after { content: ""; display: block; height: 46px; margin-top: 22px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, #0000 3px 5px, var(--ink) 5px 6px, #0000 6px 10px, var(--ink) 10px 14px, #0000 14px 17px); }
+  #profile div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 2px dashed #8d8a82; }
+  #profile div:last-child { border-bottom: 2px dashed #8d8a82; }
+  #profile dt { font: 400 21px/1.4 var(--display); }
+  #profile dd { font-size: 19px; font-weight: 600; text-align: right; }
+
+  .bar { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 28px; align-items: center; }
+  #cup { display: block; width: 100%; aspect-ratio: 1; clip-path: circle(49.6%); touch-action: none; cursor: crosshair; }
+  .bar p { font: 400 22px/1.45 var(--display); margin-bottom: 18px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools button {
+    min-height: 46px; padding: 0 18px; border: 3px solid var(--ink); border-radius: 23px;
+    background: #fff; font: 400 18px/1 var(--display);
+  }
+  .tools button:hover { background: var(--pink); }
+  .shots { margin-top: 64px; }
+  .shots-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .shots h3 { font-size: 30px; margin-bottom: 18px; }
+  .now { display: grid; grid-template-columns: 1fr 190px; gap: 16px; align-items: center; }
+  #lattes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  #lattes li { position: relative; aspect-ratio: .88; border: 12px solid #fffdf6; border-bottom-width: 44px; border-radius: 3px; overflow: hidden; background: #cfccc4; box-shadow: 0 4px 10px rgba(0, 0, 0, .22); transform: rotate(-1.6deg); }
+  #lattes li:nth-child(2) { transform: rotate(1.4deg); }
+  #lattes li:nth-child(3) { transform: rotate(1.8deg); }
+  #lattes img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #lattes .empty { position: absolute; inset: 0; display: grid; place-items: center; font: 400 18px var(--display); }
+  #lattes .cap { position: absolute; left: 0; bottom: 0; padding: 4px 16px; border-radius: 0 16px 0 0; background: var(--ink); color: #fff; font-family: var(--display); }
+
+  #likes li { display: grid; grid-template-columns: 130px 1fr; align-items: baseline; padding: 10px 0; }
+  #likes h3 { font-size: 30px; color: var(--red); }
+  #likes p { font-size: 21px; }
+  .yt { display: inline-block; vertical-align: middle; margin: -8px 0 -6px 6px; padding: 6px; transition: transform .2s; }
+  .yt svg { display: block; width: 42px; }
+  .yt:hover { transform: rotate(-6deg) scale(1.12); }
+  .sushi { margin-top: 64px; position: relative; }
+  .sushi h3 { font-size: 30px; }
+  .sushi p { margin: 6px 0 16px; }
+  #belt {
+    position: relative; height: 176px; overflow: hidden; touch-action: manipulation;
+    border: 4px solid var(--ink); border-radius: 24px;
+    background: linear-gradient(var(--blush) 64%, var(--ink) 64% 67%, #fff 67%);
+  }
+  #belt button { position: absolute; left: 0; top: 22px; width: 116px; height: 124px; padding: 0; border: 0; background: none; will-change: transform; }
+  #belt button:focus-visible { outline-offset: -4px; }
+  #belt svg { display: block; width: 100%; pointer-events: none; transition: transform .25s, opacity .25s; }
+  #belt .eaten svg > :not(:first-child) { display: none; }   /* 접시만 남는다 */
+  .bite { position: fixed; left: 0; top: 0; z-index: 9; pointer-events: none; }
+  .sushi .score { display: flex; justify-content: space-between; gap: 16px; margin: 12px 0 0; font: 400 24px/1.3 var(--display); }
+  #left { flex: none; }
+
+  #contact { font-size: 22px; margin-top: 26px; }
+  #contact a { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 400 clamp(24px, 2.4vw, 32px)/1.2 var(--display); }
+  #contact svg { width: 46px; height: 46px; transition: transform .2s; }
+  #contact a:hover svg { transform: rotate(-8deg) scale(1.1); }
+  #contact a:hover span { text-decoration: underline; text-underline-offset: 6px; }
+  .bye { margin-top: 26px; font: 400 clamp(24px, 2.4vw, 32px)/1.4 var(--display); }
+
+  @media (max-width: 860px) {
+    body { font-size: 17px; }
+    .page { display: block; padding: 0 22px; }
+    .side { overflow: clip; z-index: 5; height: 38svh; margin: 0 -22px; padding: 6px 0 26px; background: #ffd22e; border-bottom: 4px solid var(--ink); }
+    #cat { flex: 1 1 0; margin-left: -10px; }
+    .st.wall { width: 58px !important; right: 16px !important; top: 14% !important; }
+    .st.w2 { width: 78px !important; top: 58% !important; right: 10px !important; }
+    .paw { left: 12px; top: 12px; font-size: 15px; }
+    .paw svg { width: 54px; }
+    #say { left: 74%; top: 6%; max-width: none; padding: 8px 14px; border-width: 3px; border-radius: 20px; font-size: 17px; }
+    .rack { display: none; }
+    .part { min-height: 62svh; padding: 48px 0; scroll-margin-top: 38svh; }
+    .bar { grid-template-columns: 1fr; }
+    #cup { width: min(86%, 330px); margin: auto; }
+    #profile { padding: 22px 20px 38px; }
+    .st.wide { display: none; }
+    .m-open { width: 112px !important; top: auto !important; bottom: 40% !important; right: 0 !important; }
+    .m-stamp { width: 92px !important; top: 34% !important; right: 8px !important; }
+    #p4 .st[data-s="ticket"] { width: 140px !important; top: 52% !important; }
+    #likes li { grid-template-columns: 82px minmax(0, 1fr); }
+    #likes h3 { font-size: 24px; }
+    #likes p { font-size: 18px; }
+    #likes p:has(.yt) { white-space: nowrap; position: relative; z-index: 1; }
+    .yt { margin-left: 0; }
+    .yt svg { width: 34px; }
+    .now { grid-template-columns: minmax(0, 1fr) 104px; gap: 6px; }
+    .peek { width: 104px; margin-right: 0; margin-bottom: -6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="side">
+    <i class="st wall" data-s="cup" style="right:2%;top:13%;width:88px;--r:12deg"></i>
+    <i class="st wall w2" data-s="stamp" style="right:-3%;top:47%;width:128px;--r:-14deg"></i>
+    <i class="st wide" data-s="bean" style="left:3%;top:30%;width:50px;--r:-20deg"></i>
+    <i class="st wide" data-s="meow" style="left:-3%;top:57%;width:96px;--r:-8deg"></i>
+    <a class="paw" href="start.html">
+      <svg viewBox="0 0 120 112" aria-hidden="true">
+        <path fill="#222" stroke="#000" stroke-width="5" stroke-linejoin="round" d="M60 108C30 110 7 94 8 68 2 54 6 38 20 35 22 16 38 6 52 13Q60 9 68 13C82 6 98 16 100 35 114 38 118 54 112 68 113 94 90 110 60 108Z"/>
+        <g fill="#ffa9c8">
+          <g class="toes"><ellipse cx="22" cy="54" rx="9.5" ry="11.5" transform="rotate(-20 22 54)"/><ellipse cx="44" cy="32" rx="10.5" ry="12.5" transform="rotate(-6 44 32)"/><ellipse cx="76" cy="32" rx="10.5" ry="12.5" transform="rotate(6 76 32)"/><ellipse cx="98" cy="54" rx="9.5" ry="11.5" transform="rotate(20 98 54)"/></g>
+          <path d="M60 52C72 52 77 62 85 69 95 78 90 95 76 95 69 95 66 91 60 91S51 95 44 95C30 95 25 78 35 69 43 62 48 52 60 52Z"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M40 77q2-5 6-8M39 29q1-3 4-4M71 29q1-3 4-4M18 52q0-3 2-4M94 52q0-3 2-4"/></g>
+      </svg>
+      <span>인사 다시 받기</span>
+    </a>
+    <button id="cat" type="button" aria-label="고양이 쓰다듬기">
+      <span class="stage">
+        <svg class="floor" viewBox="0 0 984 1280" aria-hidden="true">
+          <path fill="#2743ff" stroke="#161616" stroke-width="10" stroke-linejoin="round" d="M28 1226v62c0 38 180 68 405 68s405-30 405-68v-62Z"/>
+          <ellipse cx="433" cy="1226" rx="405" ry="66" fill="#fffdf6" stroke="#161616" stroke-width="10"/>
+          <ellipse cx="433" cy="1224" rx="340" ry="48" fill="none" stroke="#161616" stroke-width="7" stroke-dasharray="2 24" stroke-linecap="round"/>
+          <ellipse cx="433" cy="1238" rx="190" ry="24" fill="#161616" opacity=".22"/>
+          <g class="bulbs" fill="#ffe27a" stroke="#161616" stroke-width="6"><circle cx="88" cy="1292" r="12"/><circle cx="178" cy="1308" r="12" class="odd"/><circle cx="278" cy="1317" r="12"/><circle cx="381" cy="1321" r="12" class="odd"/><circle cx="485" cy="1321" r="12"/><circle cx="588" cy="1317" r="12" class="odd"/><circle cx="688" cy="1308" r="12"/><circle cx="778" cy="1292" r="12" class="odd"/></g>
+        </svg>
+        <span class="dancer" id="dancer">
+        <img src="cat/base-cut.webp" alt="" class="tail">
+        <img src="cat/base-cut.webp" alt="" class="body">
+        <img src="cat/trunks.webp" alt="">
+        <img src="cat/shirt.webp" alt="" class="wear shirt">
+        <img src="cat/pants.webp" alt="" class="wear pants">
+        <img src="cat/jacket.webp" alt="" class="wear jacket">
+        <img src="cat/bow.webp" alt="" class="wear bow">
+        <span class="head">
+          <img src="cat/base-cut.webp" alt="">
+          <img src="cat/blush.webp" alt="" id="blush">
+          <svg class="shut" viewBox="0 0 984 1280"><path fill="#212121" d="M343 324h66v60h-66ZM464 324h66v60h-66Z"/><path fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" d="M350 350q26 26 52 0M471 350q26 26 52 0"/></svg>
+          <svg class="wink" viewBox="0 0 984 1280"><path fill="#212121" d="M343 324h66v60h-66ZM464 324h66v60h-66Z"/><path fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M350 330l48 24-48 24M523 330l-48 24 48 24"/></svg>
+        </span>
+      </span></span>
+      <span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i></span>
+      <span id="say"></span>
+    </button>
+    <nav class="rack" id="rack" aria-label="옷장">
+      <a href="#p1">나비넥타이</a><a href="#p2">재킷</a><a href="#p3">셔츠</a><a href="#p4">바지</a>
+    </nav>
+  </div>
+
+  <div>
+    <section class="part">
+      <i class="st m-open" data-s="open" style="right:4%;top:9%;width:172px;--r:9deg"></i>
+      <i class="st wide" data-s="flower" style="left:2%;bottom:11%;width:112px;--r:-12deg"></i>
+      <i class="st wide" data-s="barcode" style="right:2%;bottom:4%;width:150px;--r:-5deg"></i>
+      <h1>안녕하세요</h1>
+      <p class="lead"><span data-me="name"></span>님의 소개를 맡은 깜냥이입니다.<br>잘 부탁드려요.</p>
+      <svg class="pal nap" data-pal="nap" viewBox="0 0 440 230"></svg>
+    </section>
+
+    <section class="part" id="p1">
+      <i class="st wide" data-s="ticket" style="right:-3%;top:6%;width:190px;--r:10deg"></i>
+      <i class="st" data-s="bread" style="left:3%;bottom:9%;width:136px;--r:-9deg"></i>
+      <i class="st" data-s="flower" style="right:2%;bottom:14%;width:92px;--r:16deg"></i>
+      <h2><span data-me="name"></span>는 이런 사람</h2>
+      <dl id="profile"></dl>
+      <svg class="pal churu" data-pal="churu" viewBox="0 0 320 262"></svg>
+    </section>
+
+    <section class="part" id="p2">
+      <i class="st wide" data-s="label" style="right:0;top:40px;width:178px;--r:7deg"></i>
+      <h2>취미는 라떼아트</h2>
+      <div class="bar">
+        <canvas id="cup" width="1000" height="1000" role="img" aria-label="위에서 본 커피잔. 누르면 우유가 부어지고 끌면 무늬가 생깁니다."></canvas>
+        <div>
+          <p>꾹 누르면 우유가 부어지고,<br>그으면 무늬가 생겨요.<br>한 잔 만들어 볼래요?</p>
+          <div class="tools">
+            <button type="button" id="btnCat">고양이</button>
+            <button type="button" id="btnDog">강아지</button>
+            <button type="button" id="btnHeart">하트</button>
+            <button type="button" id="btnReset">새 잔</button>
+            <button type="button" id="btnSave">사진 저장</button>
+          </div>
+        </div>
+      </div>
+      <div class="shots">
+        <div class="shots-top">
+          <h3>이건 <span data-me="name"></span>가 진짜로 만든 거</h3>
+          <svg class="pal peek" data-pal="peek" viewBox="0 0 200 128"></svg>
+        </div>
+        <ul id="lattes"></ul>
+      </div>
+    </section>
+
+    <section class="part" id="p3">
+      <i class="st wide" data-s="face" style="right:4%;top:22px;width:104px;--r:10deg"></i>
+      <i class="st wide" data-s="bean" style="right:3%;top:55%;width:44px;--r:24deg"></i>
+      <h2>요즘 빠진 것</h2>
+      <div class="now">
+        <ul id="likes"></ul>
+        <svg class="pal music" data-pal="music" viewBox="0 0 220 230"></svg>
+      </div>
+      <div class="sushi">
+        <h3>깜냥이 초밥 먹여주기</h3>
+        <svg class="pal eater" id="eater" data-pal="eater" viewBox="0 0 200 156"></svg>
+        <p>지나가는 초밥을 눌러 주세요. 첫 접시부터 15초! 와사비는 조심하세요.</p>
+        <div id="belt"></div>
+        <div class="score"><span id="plates" aria-live="polite">0접시</span><span id="left">15초</span></div>
+      </div>
+    </section>
+
+    <section class="part" id="p4">
+      <i class="st m-stamp" data-s="stamp" style="right:3%;top:8%;width:150px;--r:14deg"></i>
+      <i class="st wide" data-s="cup" style="right:17%;top:30%;width:74px;--r:-10deg"></i>
+      <i class="st" data-s="ticket" style="right:0;top:44%;width:170px;--r:-8deg"></i>
+      <h2>이제 우리<br>편한 사이죠?</h2>
+      <div id="contact"></div>
+      <p class="bye">친해져요 ㅎㅎ</p>
+      <svg class="pal flop" data-pal="flop" viewBox="0 0 500 250"></svg>
+    </section>
+  </div>
+</main>
+<script src="stickers.js"></script>
+
+<script>
+/* ===== 여기만 고치면 됩니다. 빈칸("")은 화면에 "작성 예정"으로 나와요. ===== */
+const ME = {
+  name: "장우",
+  profile: {
+    "생년월일": "2001년 04월 22일",
+    "MBTI": "INTP",
+    "사는 곳": "세종특별자치시",
+    "하는 일": "대학교 졸업예정"
+  },
+
+  // 라떼아트 사진 (이 파일과 같은 폴더에 있는 파일 이름)
+  // caption: 사진 위에 붙는 한 줄 설명 (비우면 안 나와요)
+  // pos: 정사각형으로 자를 때 보여줄 위치, zoom: 확대
+  lattes: [
+    { photo: "latte1.jpg", alt: "튤립, 하트, 백조, 곰을 그린 라떼 여섯 잔", caption: "", pos: "50% 68%" },
+    { photo: "latte2.jpg", alt: "고양이를 그린 라떼", caption: "", pos: "50% 78%" },
+    { photo: "latte3.jpg", alt: "앞발을 든 곰을 그린 라떼", caption: "", pos: "50% 76%", zoom: 1.25, from: "43% 47%" },
+    { photo: "latte4.jpg", alt: "토끼를 그린 라떼", caption: "", pos: "50% 60%", zoom: 1.25, from: "43% 43%" }
+  ],
+  likes: [
+    { title: "노래", text: "알레프 - Requiem", youtube: "https://www.youtube.com/watch?v=M0tXRsnUrms&list=RDM0tXRsnUrms&start_radio=1" },
+    { title: "음식", text: "초밥" },
+    { title: "콘텐츠", text: "천천히 강렬하게" }
+  ],
+
+  instagram: "rkasiddl_"                   // @ 없이 아이디만
+};
+/* ===== 여기까지 ===== */
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (tag, text, cls) => {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+const orTodo = v => v ? el("span", v) : el("span", "작성 예정", "todo");
+
+document.title = ME.name + " 자기소개";
+document.querySelectorAll("[data-me]").forEach(n => n.textContent = ME[n.dataset.me]);
+
+/* ---------- 라떼아트 ----------
+   우유 방울이 커지면 주변 무늬를 같은 넓이만큼 밀어내고(마블링),
+   그으면 손끝 주변만 끌려간다. 좌표는 500 x 500 기준. */
+const cup = $("cup"), ctx = cup.getContext("2d");
+const C = 250, R = 176, MILK = "#fff6e6", COFFEE = "#a85f2c";
+let blobs = [], run = 0;
+
+function refine(b) {
+  const out = [];
+  b.p.forEach((a, i) => {
+    const n = b.p[(i + 1) % b.p.length], d = Math.hypot(n[0] - a[0], n[1] - a[1]), prev = out[out.length - 1];
+    if (prev && b.p.length > 60 && Math.hypot(prev[0] - a[0], prev[1] - a[1]) < .5) return;
+    out.push(a);
+    if (d > 5 && b.p.length < 1500) out.push([(a[0] + n[0]) / 2, (a[1] + n[1]) / 2]);
+  });
+  b.p = out;
+}
+function newBlob(x, y, milk) {
+  const p = Array.from({ length: 72 }, (_, i) => {
+    const t = i / 72 * Math.PI * 2;
+    return [x + Math.cos(t), y + Math.sin(t)];
+  });
+  blobs.push({ milk, p });
+  if (blobs.length > 50) blobs.shift();
+}
+function grow(x, y, area) {
+  for (const b of blobs) {
+    for (const q of b.p) {
+      const dx = q[0] - x, dy = q[1] - y, d = Math.hypot(dx, dy) || .01;
+      const k = Math.sqrt(d * d + area) / d;
+      q[0] = x + dx * k;
+      q[1] = y + dy * k;
+    }
+    refine(b);
+  }
+}
+function drag(x0, y0, x1, y1) {
+  const steps = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 4);
+  const mx = (x1 - x0) / steps, my = (y1 - y0) / steps;
+  for (let s = 0; s < steps; s++) {
+    const x = x0 + mx * s, y = y0 + my * s;
+    for (const b of blobs) for (const q of b.p) {
+      const k = .68 * Math.exp(-((q[0] - x) ** 2 + (q[1] - y) ** 2) / 420);
+      q[0] += mx * k;
+      q[1] += my * k;
+    }
+  }
+  blobs.forEach(refine);
+}
+function draw() {
+  const disc = (r, fill) => { ctx.beginPath(); ctx.arc(C, C, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); };
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.clearRect(0, 0, 500, 500);
+  disc(247, "#161616");
+  disc(239, "#2743ff");
+  disc(212, "#161616");
+  disc(208, "#ffd22e");
+  ctx.save();
+  ctx.translate(C, C);
+  ctx.rotate(-.6);
+  for (const [w, c] of [[24, "#161616"], [11, "#fff"]]) {
+    ctx.lineWidth = w;
+    ctx.strokeStyle = c;
+    ctx.strokeRect(180, -19, 44, 38);
+  }
+  ctx.restore();
+  disc(196, "#161616");
+  disc(189, "#fff");
+  disc(181, "#161616");
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(C, C, R, 0, 7);
+  ctx.clip();
+  ctx.fillStyle = COFFEE;
+  ctx.fillRect(0, 0, 500, 500);
+  for (const b of blobs) {
+    ctx.beginPath();
+    b.p.forEach((q, i) => {
+      const n = b.p[(i + 1) % b.p.length], hx = (q[0] + n[0]) / 2, hy = (q[1] + n[1]) / 2;
+      i ? ctx.quadraticCurveTo(q[0], q[1], hx, hy) : ctx.moveTo(hx, hy);
+    });
+    ctx.closePath();
+    ctx.fillStyle = b.milk ? MILK : COFFEE;
+    ctx.fill();
+  }
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(C, C, R - 3, 0, 7);
+  ctx.lineWidth = 7;
+  ctx.strokeStyle = "rgb(110 52 18 / .45)";
+  ctx.stroke();
+}
+
+/* 자동 시연: 단계 목록을 프레임마다 실행. 직접 만지면 바로 멈춘다. */
+const pour = (x, y, area) => {
+  const n = Math.max(4, Math.round(area / 420));
+  return [
+    () => newBlob(x, y, false), ...Array(4).fill(() => grow(x, y, 230)),
+    () => newBlob(x, y, true), ...Array(n).fill(() => grow(x, y, area / n))
+  ];
+};
+const pull = (y0, y1) => Array.from({ length: 24 }, (_, i) => {
+  const h = (y1 - y0) / 24;
+  return () => drag(C, y0 + h * i, C, y0 + h * (i + 1));
+});
+const HEART = [...pour(C, 225, 2600), ...pour(C, 225, 2600), ...pour(C, 225, 2600), ...pour(C, 225, 3400), ...pull(95, 385)];
+const drop = (x, y, area) => [() => newBlob(x, y, false), ...Array(5).fill(() => grow(x, y, area / 5))];
+const tug = (x0, y0, x1, y1) => Array.from({ length: 12 }, (_, i) => () =>
+  drag(x0 + (x1 - x0) * i / 12, y0 + (y1 - y0) * i / 12, x0 + (x1 - x0) * (i + 1) / 12, y0 + (y1 - y0) * (i + 1) / 12));
+const CAT = [...pour(C, 262, 9500), ...tug(180, 235, 158, 120), ...tug(320, 235, 342, 120), ...tug(198, 215, 170, 125), ...tug(302, 215, 330, 125),
+  ...drop(212, 250, 130), ...drop(288, 250, 130), ...drop(C, 280, 60)];
+const DOG = [...pour(C, 258, 8000), ...pour(168, 205, 1500), ...pour(332, 205, 1500), ...tug(160, 215, 142, 300), ...tug(340, 215, 358, 300),
+  ...drop(222, 240, 120), ...drop(278, 240, 120), ...drop(C, 278, 260), ...tug(C, 280, C, 304)];
+function play(steps) {
+  const id = ++run;
+  blobs = [];
+  if (calm) { steps.forEach(f => f()); return draw(); }
+  let i = 0;
+  (function tick() {
+    if (id !== run) return;
+    steps[i++]();
+    draw();
+    if (i < steps.length) requestAnimationFrame(tick);
+  })();
+}
+
+const at = e => {
+  const r = cup.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * 500, (e.clientY - r.top) / r.height * 500];
+};
+let last = null, start = null, pouring = false;
+cup.onpointerdown = e => {
+  const [x, y] = at(e);
+  if (e.button || Math.hypot(x - C, y - C) > R) return;
+  cup.setPointerCapture(e.pointerId);
+  const id = ++run;
+  last = start = [x, y];
+  pouring = true;
+  let frame = 0;
+  (function tick() {
+    if (id !== run || !pouring) return;
+    // 잠깐 기다려서 "누르기"와 "긋기"를 구분한다
+    if (frame === 7) newBlob(x, y, false);
+    if (frame > 7 && frame < 12) grow(x, y, 230);
+    if (frame === 12) newBlob(x, y, true);
+    if (frame > 12 && frame < 130) grow(x, y, 130);
+    frame++;
+    draw();
+    requestAnimationFrame(tick);
+  })();
+};
+cup.onpointermove = e => {
+  if (!last) return;
+  const p = at(e);
+  if (pouring && Math.hypot(p[0] - start[0], p[1] - start[1]) < 9) return;
+  pouring = false;
+  if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1) return;
+  drag(...last, ...p);
+  last = p;
+  draw();
+};
+cup.onpointerup = cup.onpointercancel = () => { last = null; pouring = false; };
+cup.oncontextmenu = e => e.preventDefault();
+
+$("btnHeart").onclick = () => play(HEART);
+$("btnCat").onclick = () => play(CAT);
+$("btnDog").onclick = () => play(DOG);
+$("btnReset").onclick = () => { run++; blobs = []; draw(); };
+$("btnSave").onclick = () => cup.toBlob(file => {
+  const a = el("a");
+  a.href = URL.createObjectURL(file);
+  a.download = "my-latte.png";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+/* ---------- 내용 채우기 ---------- */
+for (const [key, value] of Object.entries(ME.profile)) {
+  const row = el("div"), dd = el("dd");
+  dd.append(orTodo(value));
+  row.append(el("dt", key), dd);
+  $("profile").append(row);
+}
+ME.lattes.forEach(({ photo, alt, caption, pos, zoom, from }, i) => {
+  const li = el("li"), empty = el("span", photo + " 자리", "empty"), img = el("img");
+  img.alt = alt || caption || `${ME.name}의 라떼아트 ${i + 1}`;
+  img.onload = () => empty.remove();
+  img.onerror = () => img.remove();   // 사진이 아직 없으면 자리 표시만 보인다
+  if (pos) img.style.objectPosition = pos;
+  if (zoom) { img.style.transform = `scale(${zoom})`; img.style.transformOrigin = from; }
+  img.src = photo;
+  li.append(empty, img);
+  if (caption) li.append(el("p", caption, "cap"));
+  $("lattes").append(li);
+});
+ME.likes.forEach(({ title, text, youtube }) => {
+  const li = el("li"), p = el("p");
+  p.append(orTodo(text));
+  if (youtube) {
+    const a = el("a");
+    a.className = "yt"; a.href = youtube; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", text + " 유튜브에서 듣기 (새 탭)");
+    a.innerHTML = '<svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f00"/><path fill="#fff" d="M27 14v20l18-10Z"/></svg>';
+    p.append(a);
+  }
+  li.append(el("h3", title), p);
+  $("likes").append(li);
+});
+if (ME.instagram) {
+  const link = el("a");
+  link.setAttribute("aria-label", "인스타그램 " + ME.instagram);
+  link.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="insta" cx=".3" cy="1.05" r="1.15"><stop offset="0" stop-color="#ffd86b"/><stop offset=".28" stop-color="#fa8b3c"/><stop offset=".52" stop-color="#e8336d"/><stop offset=".78" stop-color="#b52fb0"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs>
+    <rect width="48" height="48" rx="12" fill="url(#insta)"/><g fill="none" stroke="#fff" stroke-width="3.6"><rect x="9.500" y="9.500" width="29" height="29" rx="8.500"/><circle cx="24" cy="24" r="7"/></g><circle cx="32.300" cy="15.700" r="2.200" fill="#fff"/></svg>`;
+  link.append(el("span", ME.instagram));
+  link.href = "https://www.instagram.com/" + encodeURIComponent(ME.instagram);
+  $("contact").append(link);
+} else {
+  $("contact").append("인스타그램 ", orTodo(""));
+}
+
+/* ---------- 회전초밥 ---------- */
+const dish = top => `<svg viewBox="0 0 116 124" aria-hidden="true" stroke="#161616" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#2743ff" d="M8 88h100l-16 20H24Z"/>${top}</svg>`;
+const rice = '<path fill="#fff" d="M26 86q-8-26 10-28h44q18 2 10 28Z"/>';
+const MENU = [
+  ["연어초밥", 1, dish(rice + '<path fill="#ff8a5c" d="M14 66Q18 38 44 38H76Q100 40 102 66 80 56 58 60 34 58 14 66Z"/><path fill="none" stroke="#fff" d="M42 45l-8 9M60 44l-7 10M78 45l-6 9"/>')],
+  ["참치초밥", 1, dish(rice + '<path fill="#d0233f" d="M14 66Q18 38 44 38H76Q100 40 102 66 80 56 58 60 34 58 14 66Z"/>')],
+  ["계란초밥", 1, dish(rice + '<path fill="#ffd34d" d="M18 40h80v22H18Z"/><path fill="#161616" d="M50 38h16v48H50Z"/>')],
+  ["와사비", -1, dish('<path fill="#8fd16a" d="M30 86q-2-20 14-24 2-20 16-22 12 6 12 22 16 4 14 24Z"/><path fill="none" d="M48 72h2M66 72h2M52 80q6-5 12 0"/>')]
+];
+const belt = $("belt"), GAP = 134;
+let plates = [], order = 0, score = 0, until = 0, beltOn = false, before = 0;
+function fill(p) {
+  const kind = ++order % 4 === 0 ? 3 : Math.floor(Math.random() * 3);
+  p.kind = MENU[kind];
+  p.b.className = "";
+  p.b.disabled = false;
+  p.b.innerHTML = p.kind[2];
+  p.b.setAttribute("aria-label", p.kind[0]);
+}
+function rebuild() {
+  const n = Math.ceil(belt.clientWidth / GAP) + 2;
+  while (plates.length < n) {
+    const p = { b: el("button"), x: plates.length ? Math.max(...plates.map(q => q.x)) + GAP : 10 };
+    p.b.type = "button";
+    p.b.onclick = () => eat(p);
+    p.b.style.transform = `translateX(${p.x}px)`;
+    fill(p);
+    plates.push(p);
+    belt.append(p.b);
+  }
+}
+function eat(p) {
+  const now = performance.now();
+  if (now < rest) return;          // 끝나자마자 눌러서 바로 다시 시작되는 것 방지
+  if (!until) { score = 0; until = now + 15000; }
+  score = Math.max(0, score + p.kind[1]);
+  $("plates").textContent = p.kind[1] < 0 ? `으악 매워! ${score}접시` : `${score}접시`;
+  feed(p);
+  p.b.className = "eaten";
+  p.b.disabled = true;
+}
+/* 누른 초밥이 깜냥이 입으로 쏙 */
+let flying = 0, hotTimer;
+function feed(p) {
+  const face = $("eater"), hot = p.kind[1] < 0;
+  const swallow = () => {
+    if (hot) {
+      face.classList.add("hot");
+      clearTimeout(hotTimer);
+      hotTimer = setTimeout(() => face.classList.remove("hot"), 2200);
+      shy();
+    } else hop();
+    if (!calm) face.animate(hot
+      ? { transform: ["none", "translateX(-7px) rotate(-4deg)", "translateX(7px) rotate(4deg)", "translateX(-7px) rotate(-4deg)", "translateX(7px) rotate(4deg)", "none"] }
+      : { transform: ["none", "scale(1.08, .92)", "scale(.97, 1.04)", "scale(1.05, .95)", "none"] }, { duration: hot ? 650 : 380 });
+  };
+  if (calm) return swallow();
+  const from = p.b.getBoundingClientRect(), to = face.getBoundingClientRect();
+  const bite = p.b.firstElementChild.cloneNode(true);
+  bite.firstElementChild.remove();                    // 접시는 두고 초밥만
+  bite.setAttribute("class", "bite");
+  bite.style.width = from.width + "px";
+  document.body.append(bite);
+  // 초밥 그림의 중심(58, 62)이 입(100, 122)에 오도록
+  const x = to.left + to.width * .5 - from.width * .5, y = to.top + to.width * .61 - from.width * .53;
+  flying++;
+  face.classList.add("open");
+  bite.style.transformOrigin = "50% 50%";
+  bite.animate([
+    { transform: `translate(${from.left}px, ${from.top}px)` },
+    { transform: `translate(${(from.left + x) / 2}px, ${Math.min(from.top, y) - 26}px) scale(.8) rotate(-14deg)`, offset: .5 },
+    { transform: `translate(${x}px, ${y}px) scale(.2) rotate(10deg)` }
+  ], { duration: 340, easing: "ease-in" }).onfinish = () => {
+    bite.remove();
+    if (!--flying) face.classList.remove("open");
+    swallow();
+  };
+}
+let rest = 0;
+function roll(now) {
+  if (!beltOn) return;
+  const dt = Math.min(50, now - before);
+  before = now;
+  const speed = until ? .2 + (15000 - (until - now)) / 15000 * .16 : calm ? 0 : .06;
+  for (const p of plates) {
+    p.x -= speed * dt;
+    if (p.x < -GAP) { p.x = Math.max(...plates.map(q => q.x)) + GAP; fill(p); }
+    p.b.style.transform = `translateX(${p.x}px)`;
+  }
+  if (until) {
+    $("left").textContent = Math.max(0, Math.ceil((until - now) / 1000)) + "초";
+    if (now >= until) {
+      until = 0;
+      rest = now + 1200;
+      plates.filter(p => p.b.disabled).forEach(fill);   // 먹은 자리를 다시 채운다
+      $("left").textContent = "한 판 더?";
+      $("plates").textContent = `${score}접시! ` + (score >= 16 ? "깜냥이가 배 터진대요" : score >= 8 ? "깜냥이가 만족했어요" : "깜냥이가 아직 배고프대요");
+    }
+  }
+  requestAnimationFrame(roll);
+}
+rebuild();
+addEventListener("resize", rebuild);
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting === beltOn) return;
+  beltOn = e.isIntersecting;
+  if (beltOn) { before = performance.now(); requestAnimationFrame(roll); }
+}).observe(belt);
+
+/* ---------- 여백에서 쉬는 깜냥이들 ---------- */
+document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>`);
+const FUR = 'fill="#222" stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"';
+const thin = (color, d, w = 4) => `<path fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+const tail = (d, cls, origin) => `<g class="${cls}" style="transform-origin:${origin}">${thin("#000", d, 34)}${thin("#222", d, 21)}</g>`;
+const EYES = {
+  open: '<g class="blink" fill="#fff" style="transform-origin:100px 86px"><circle cx="72" cy="86" r="8"/><circle cx="128" cy="86" r="8"/></g>',
+  happy: thin("#fff", "M62 90q10-13 20 0M118 90q10-13 20 0", 5),
+  sleep: thin("#fff", "M62 86q10 9 20 0M118 86q10 9 20 0", 5)
+};
+const head = (eyes, blush) => `<path ${FUR} d="M34 100C32 82 38 68 45 58 46 36 54 8 65 8 74 8 84 28 90 40Q100 38 110 40C116 28 126 8 135 8 146 8 154 36 155 58 162 68 168 82 166 100 163 132 136 144 100 144S37 132 34 100Z"/>
+  ${EYES[eyes]}${thin("#fff", "M92 100l8 9 8-9M100 109v5M90 122q9 0 10-8 1 8 10 8")}
+  ${thin("#fff", "M38 96l24 5M37 109h25M41 123l22-6M162 96l-24 5M163 109h-25M159 123l-22-6")}
+  ${thin("#000", "M12 92l22 3M10 110h24M16 130l22-7M188 92l-22 3M190 110h-24M184 130l-22-7")}
+  ${blush ? '<ellipse cx="56" cy="110" rx="12" ry="6" fill="#ff8fb5"/><ellipse cx="144" cy="110" rx="12" ry="6" fill="#ff8fb5"/>' : ""}`;
+const note = (x, y, color, cls = "") => `<text class="rise ${cls}" x="${x}" y="${y}" font-size="38" fill="${color}" font-family="Jua">♪</text>`;
+// 초밥 받아먹는 얼굴: 평소 / 입 벌림(.open) / 와사비 먹음(.hot)
+const eater = () => {
+  const [, fur, features] = head("open").match(/^(<path [^>]*\/>)([\s\S]*)$/);
+  const outline = fur.match(/ d="([^"]+)"/)[1];
+  return `${fur}<path class="red" fill="#e8283f" stroke="#000" stroke-width="7" stroke-linejoin="round" d="${outline}"/>
+    ${features.replace('class="blink"', 'class="blink eyes"')}
+    <g class="mouth"><ellipse cx="100" cy="123" rx="19" ry="15" fill="#7a1026" stroke="#000" stroke-width="4"/><path fill="#ff7da6" d="M86 129q14-10 28 0-6 8-14 8t-14-8Z"/></g>
+    <g class="ouch">${thin("#fff", "M62 78l18 8-18 8M138 78l-18 8 18 8", 5)}
+      <path fill="#7cc8ff" stroke="#161616" stroke-width="3" d="M54 98q-9 13 0 17 9-4 0-17ZM146 98q9 13 0 17-9-4 0-17Z"/>
+      <g class="rise">${thin("#d0233f", "M22 40q-10-9 0-18t0-18M178 40q10-9 0-18t0-18", 5)}</g></g>`;
+};
+const PALS = {
+  eater: eater(),
+  // 방석에 엎드려 꾸벅꾸벅
+  nap: `<ellipse cx="225" cy="196" rx="208" ry="30" fill="#2743ff" stroke="#161616" stroke-width="6"/>
+    ${tail("M352 178C400 188 424 158 402 126", "swish", "352px 178px")}
+    <path ${FUR} d="M92 196C70 118 156 84 240 88 330 92 384 136 376 180 374 196 366 198 350 198Z"/>
+    ${thin("#000", "M300 196C284 168 304 142 334 146", 6)}
+    <g transform="translate(8 40)">${head("sleep")}</g>
+    <path ${FUR} d="M58 198c-10-24 34-26 32 0ZM128 198c-4-26 38-24 34 0Z"/>
+    <g fill="#161616" font-family="Jua"><text class="rise" x="196" y="66" font-size="30">z</text><text class="rise late" x="222" y="44" font-size="42">Z</text></g>`,
+  // 츄르 짜먹기
+  churu: `<ellipse cx="160" cy="246" rx="142" ry="20" fill="#ff4a1c" stroke="#161616" stroke-width="6"/>
+    ${tail("M196 236C250 250 276 220 262 190", "swish", "196px 236px")}
+    <path ${FUR} d="M86 252C66 190 84 128 134 128S206 190 184 252Z"/>
+    <ellipse cx="134" cy="204" rx="29" ry="36" fill="#444"/>
+    <path ${FUR} d="M84 256c-8-22 42-24 40 0ZM146 256c-2-24 48-22 40 0Z"/>
+    <g class="munch" style="transform-origin:134px 140px"><g transform="translate(34 2)">${head("happy", true)}</g>
+      <path class="lick" style="transform-origin:134px 122px" fill="#ff7da6" stroke="#000" stroke-width="4" d="M125 122h18v12a9 9 0 0 1-18 0Z"/></g>
+    <g transform="rotate(-24 150 140)"><path fill="#ffe9c9" stroke="#161616" stroke-width="5" stroke-linejoin="round" d="M142 134q10-10 18-2v18q-10 6-18-2Z"/>
+      <path fill="#d0233f" stroke="#161616" stroke-width="6" stroke-linejoin="round" d="M158 130l18-8h112v40H176l-18-8Z"/>
+      <path fill="#fff" d="M196 128h64v28h-64Z"/><text x="228" y="150" text-anchor="middle" font-size="24" fill="#d0233f" font-family="Jua">츄르</text></g>
+    <path ${FUR} d="M184 206C170 184 178 160 196 146c12-8 26 6 18 18-10 12-8 24-4 38Z"/>`,
+  // 사진 액자 위로 빼꼼
+  peek: `<g class="pop"><g transform="translate(0 8)">${head("open")}</g></g>
+    <path ${FUR} d="M28 126c-8-26 36-28 34 0ZM138 126c-2-28 42-26 34 0Z"/>`,
+  // 헤드폰 끼고 까딱까딱
+  music: `${note(10, 60, "#ff4a1c")}${note(182, 48, "#2743ff", "late")}
+    <path ${FUR} d="M60 226C54 184 74 158 110 158S166 184 160 226Z"/>
+    <g class="beat" style="transform-origin:110px 176px"><g transform="translate(10 30)">
+      ${head("happy")}
+      ${thin("#161616", "M30 92C22 6 178 6 170 92", 18)}${thin("#d0233f", "M30 92C22 6 178 6 170 92", 8)}
+      <g fill="#d0233f" stroke="#161616" stroke-width="6"><rect x="14" y="78" width="28" height="48" rx="13"/><rect x="158" y="78" width="28" height="48" rx="13"/></g></g></g>`,
+  // 벌러덩
+  flop: `<path fill="#ffd22e" stroke="#161616" stroke-width="6" d="M22 196h456l-26 42H48Z"/>
+    ${tail("M396 196C440 208 474 190 470 154", "swish", "396px 196px")}
+    <g class="paddle" style="transform-origin:206px 130px"><path ${FUR} d="M190 142C182 112 178 90 186 74c8-14 30-10 30 6 0 20 2 40 8 60Z"/></g>
+    <g class="paddle late" style="transform-origin:256px 130px"><path ${FUR} d="M240 140C238 110 244 88 254 76c12-10 28 0 24 16-6 18-6 34-4 50Z"/></g>
+    <path ${FUR} d="M130 206C124 148 176 124 262 124 350 124 410 146 408 184 406 206 390 208 370 208Z"/>
+    <path fill="#444" d="M196 132c40-6 74-6 104 0-6 26-90 28-104 0Z"/>
+    <g class="paddle" style="transform-origin:360px 150px"><path ${FUR} d="M318 146C322 116 336 92 352 84c14-6 26 8 18 20-10 16-12 34-10 52Z"/></g>
+    <path fill="#ff9dc0" stroke="#000" stroke-width="7" stroke-linejoin="round" d="M304 127C350 130 408 146 407 184 406 206 390 208 304 208 316 180 316 154 304 127Z"/>
+    <g fill="#d0233f">${[[336, 152], [368, 164], [340, 184], [376, 192]].map(([x, y]) => `<path d="M${x} ${y + 8}c-14-9-8-18 0-11 8-7 14 2 0 11Z"/>`).join("")}</g>
+    <g transform="translate(22 214) rotate(-78)">${head("happy", true)}</g>`
+};
+document.querySelectorAll("[data-pal]").forEach(svg => {
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = `<g filter="url(#crayon)">${PALS[svg.dataset.pal]}</g>`;
+});
+
+/* ---------- 고양이 옷 벗기기 ---------- */
+const cat = $("cat"), say = $("say");
+const wears = ["bow", "jacket", "shirt", "pants"].map(n => cat.querySelector("." + n)), parts = [...document.querySelectorAll(".part")], hooks = [...$("rack").children];
+let stage = -1, poured = false, sayTimer;
+
+function hop() {
+  if (calm) return;
+  cat.animate({ transform: ["none", "scale(1.04, .95)", "translateY(-3%) scale(.98, 1.02)", "scale(1.03, .97)", "none"] }, { duration: 450, easing: "ease-in-out" });
+}
+function shy() {
+  if (!calm) cat.animate({ transform: ["none", "rotate(-3deg)", "rotate(3deg)", "rotate(-3deg)", "rotate(3deg)", "none"] }, { duration: 700, easing: "ease-in-out" });
+}
+function undress(n) {
+  if (n === stage) return;
+  stage = n;
+  wears.forEach((w, i) => w.classList.toggle("off", i < n));
+  hooks.forEach((h, i) => h.classList.toggle("on", i >= n));
+  $("blush").style.opacity = n === 4 ? 1 : 0;
+  cat.classList.toggle("bare", n === 4);      // 다 벗으면 눈 감기
+  clearTimeout(sayTimer); cat.classList.remove("squint");
+  say.textContent = "";
+  if (n === 2 && !poured) { poured = true; play(CAT); }
+}
+function look() {
+  const y = innerHeight * (innerWidth > 860 ? .55 : .72);
+  const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+  undress(end ? parts.length - 1 : Math.max(0, parts.filter(p => p.getBoundingClientRect().top < y).length - 1));
+}
+/* 춤 목록. 한 줄 = [좌우%, 위아래%, 기울기, 가로 배율, 세로 배율, 비틀기] 순서대로 이어진다.
+   body는 몸 전체, head는 머리만, ms는 한 번 추는 시간, times는 반복 횟수 */
+const DANCES = {
+  들썩들썩: { ms: 1920, times: 2,
+    body: [[0,0,0,1.03,.97], [2.5,-2.5,4,.98,1.02], [0,0,0,1.03,.97], [-2.5,-2.5,-4,.98,1.02], [0,0,0,1.03,.97]],
+    head: [[], [0,0,-9], [], [0,0,9], []] },
+  씰룩씰룩: { ms: 760, times: 4,
+    body: [[], [4,0,-4], [], [-4,0,4], []],
+    head: [[], [0,0,8], [], [0,0,-8], []] },
+  폴짝폴짝: { ms: 1000, times: 3,
+    body: [[], [0,0,0,1.07,.9], [0,-9,-3,.95,1.06], [0,0,0,1.07,.91], []],
+    head: [[], [0,1,0], [0,-1,6], [0,1,0], []] },
+  빙글빙글: { ms: 1500, times: 2,
+    body: [[], [0,0,0,1.05,.94], [0,-4,0,.05,1.03], [0,-5,0,-1,1.03], [0,-4,0,-.05,1.03], [0,0,0,1.05,.94], []],
+    head: [[], [0,1,0], [], [], [], [0,1,0], []] },
+  헤드뱅잉: { ms: 560, times: 6,
+    body: [[], [0,0,0,1.03,.96], []],
+    head: [[0,-.8,-4], [0,1.6,7], [0,-.8,-4]] },
+  문워크: { ms: 3600, times: 1,
+    body: [[], [5,0,5], [2,-1,5], [-1,0,5], [-4,-1,5], [-7,0,5], [-7,0,-5], [-4,-1,-5], [-1,0,-5], [3,-1,-5], [6,0,-5], []],
+    head: [[], [0,0,-6], [0,1,-3], [0,0,-6], [0,1,-3], [0,0,-6], [0,0,6], [0,1,3], [0,0,6], [0,1,3], [0,0,6], []] },
+  트위스트: { ms: 900, times: 4,
+    body: [[], [2,1,0,1.02,.95,9], [0,-1.5,0,.99,1.02], [-2,1,0,1.02,.95,-9], []],
+    head: [[], [0,0,10], [], [0,0,-10], []] },
+  흐물흐물: { ms: 2400, times: 2,
+    body: [[], [3,0,0,1.08,.88,-5], [3,-3,3,.93,1.08], [-3,0,0,1.08,.88,5], [-3,-3,-3,.93,1.08], []],
+    head: [[], [0,1,-10], [0,-.6,5], [0,1,10], [0,-.6,-5], []] }
+};
+const pose = ([x = 0, y = 0, r = 0, sx = 1, sy = 1, k = 0]) =>
+  ({ transform: `translate(${x}%, ${y}%) rotate(${r}deg) skewX(${k}deg) scale(${sx}, ${sy})`, easing: "ease-in-out" });
+let steps = [], lastDance = "", playing = [], danceTimer;
+function nextDance(name) {
+  if (!steps.length) {
+    // 8가지를 섞어서 한 번씩 다 춘 뒤 다시 섞는다
+    steps = Object.keys(DANCES).map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+    if (steps[0] === lastDance) steps.push(steps.shift());
+  }
+  lastDance = name || steps.shift();
+  const { ms, times, body, head } = DANCES[lastDance];
+  cat.classList.add("dance");
+  playing = [[$("dancer"), body], [cat.querySelector(".head"), head]].map(([part, moves]) => 
+    part.animate(moves.map(pose), { duration: ms, iterations: times }));
+  playing[0].onfinish = () => nextDance();
+}
+/* 스크롤하는 동안은 가만히 서서 옷 벗는 모습을 보여주고, 멈추면 다시 춤춘다 */
+let still = false;
+function standStill() {
+  if (calm) return;
+  if (!still) {
+    still = true;
+    cat.classList.remove("dance");
+    // 추던 자세에서 똑바로 선 자세로 부드럽게 돌아온다
+    playing.forEach(a => {
+      a.onfinish = null;
+      const part = a.effect.target, now = getComputedStyle(part).transform;
+      a.cancel();
+      part.animate([{ transform: now }, { transform: "none" }], { duration: 160, easing: "ease-out" });
+    });
+    playing = [];
+  }
+  clearTimeout(danceTimer);
+  danceTimer = setTimeout(() => { still = false; nextDance(); }, 1000);   // 옷이 다 벗겨질 때까지 기다렸다가
+}
+if (!calm) nextDance("들썩들썩");
+addEventListener("scroll", () => { look(); standStill(); }, { passive: true });
+addEventListener("resize", look);
+look();
+
+cat.onclick = () => {
+  hop();
+  cat.classList.add("squint");               // >< 표정
+  clearTimeout(sayTimer);
+  say.textContent = ["야옹", "골골골", "간지러워요"][Math.floor(Math.random() * 3)];
+  sayTimer = setTimeout(() => { say.textContent = ""; cat.classList.remove("squint"); }, 1300);
+};
+</script>
+</body>
+</html>
