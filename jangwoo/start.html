@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장우 대신 인사드립니다</title>
+<link rel="icon" href="cat/face.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=IBM+Plex+Mono:wght@600&family=Jua&display=swap" rel="stylesheet">
+<style>
+  @view-transition { navigation: auto; }
+  * { box-sizing: border-box; margin: 0; }
+  html { overflow-x: clip; }
+  body {
+    height: 100svh; min-height: 600px; overflow-x: clip; padding: 28px 20px 32px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    background: #dcdad4;
+    color: #161616; font-family: Jua, "Malgun Gothic", sans-serif; word-break: keep-all;
+  }
+  h1 { font-family: "Bagel Fat One", Jua, sans-serif; z-index: 2; font-size: clamp(30px, 7vw, 60px); font-weight: 400; line-height: 1.2; text-align: center; }
+  .area { position: relative; z-index: 1; flex: 1; min-height: 0; width: 100%; container-type: size; display: grid; place-items: center; margin: 6px 0; }
+  .stage { position: relative; width: min(100cqw, 76.875cqh); aspect-ratio: 984 / 1280; background: #fff; border-radius: 36px; box-shadow: 0 0 0 4px #161616; }
+  #again { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  video { display: block; width: 100%; height: 100%; object-fit: fill; border-radius: 36px; }
+
+  /* 영상 대신 나오는 움직이는 깜냥이 (영상 마지막 장면과 같은 자리) */
+  .puppet { position: absolute; inset: 0; visibility: hidden; pointer-events: none; transform-origin: 44% 98%; }
+  .playing .puppet { visibility: visible; }
+  .playing video { visibility: hidden; }
+  .puppet img, .puppet svg, .dancer, .head, .fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .puppet svg, .fx { overflow: visible; }
+  .dancer { transform-origin: 44% 98%; }
+  .tail { clip-path: polygon(0 54%, 12% 54%, 20.2% 64.6%, 22.4% 68.9%, 29.5% 69%, 29.5% 75%, 0 75%); transform-origin: 28% 72%; animation: wag 1.4s ease-in-out infinite; }
+  .body { clip-path: polygon(19% 38.4%, 100% 38.4%, 100% 100%, 29% 100%, 29% 70.6%, 21% 70.3%, 19% 65.5%); }
+  .head { transform-origin: 44% 38%; }
+  .head > img { clip-path: polygon(18% 5%, 70% 5%, 70% 38%, 60% 37.5%, 55% 39.3%, 50% 40.2%, 38% 40.2%, 33% 39.3%, 28% 37.5%, 18% 38%); }
+  #blush { opacity: 0; transition: opacity .3s; }
+  .puppet.love #blush { opacity: 1; }
+  .face > g { display: none; }
+  .love .e-happy, .music .e-happy, .hurt .e-hurt, .mad .e-mad { display: inline; }
+  .love .face > g:not(.e-happy), .hurt .face > g:not(.e-hurt), .mad:not(.love):not(.hurt) .face > g:not(.e-mad) { display: none; }
+  .eat .tongue { display: inline !important; transform-box: fill-box; transform-origin: 50% 0; animation: lick .32s ease-in-out infinite alternate; }
+  .headset { opacity: 0; transform: translateY(-160px); transition: transform .35s cubic-bezier(.3, 1.5, .6, 1), opacity .15s; }
+  .music .headset { opacity: 1; transform: none; }
+  .lump { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); transition: transform .35s cubic-bezier(.3, 1.8, .6, 1); }
+  .lump.on { transform: none; }
+  .music:not(.busy) .dancer { animation: groove .96s ease-in-out infinite; }
+  .music:not(.busy) .head { animation: nod .96s ease-in-out infinite; }
+  .music:not(.busy) .tail { animation-duration: .48s; }
+  @keyframes groove {
+    0%, 50%, 100% { transform: scale(1.03, .97); }
+    25% { transform: translate(2.5%, -2.5%) rotate(4deg) scale(.98, 1.02); }
+    75% { transform: translate(-2.5%, -2.5%) rotate(-4deg) scale(.98, 1.02); }
+  }
+  @keyframes nod { 0%, 50%, 100% { transform: none; } 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+  @keyframes wag { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(9deg); } }
+  @keyframes lick { to { transform: scaleY(.35); } }
+
+  .fx { pointer-events: none; }
+  .fx > g { opacity: 0; }
+  .puff { position: absolute; font-size: clamp(24px, 6cqh, 48px); line-height: 1; pointer-events: none; }
+  #say {
+    position: absolute; left: 64%; top: 1%; padding: 8px 16px; border: 4px solid #161616; border-radius: 24px; background: #fff;
+    font-size: clamp(17px, 3.4cqh, 24px); white-space: nowrap; pointer-events: none;
+  }
+  #say:empty { display: none; }
+
+  /* 꿀밤 5대: 삐져서 카드 밖으로 나갔다 온다 */
+  .frame { position: absolute; inset: 0; pointer-events: none; }
+  .away .frame { overflow: hidden; border-radius: 36px; }
+  .away.gone .puppet { visibility: hidden; }
+  .away.peek #say { left: 7%; top: 9%; }
+  #note { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: clamp(20px, 4.4cqh, 32px); line-height: 1.5; color: #6b6963; white-space: pre-line; pointer-events: none; }
+  .away #again { cursor: default; }
+  .toys.off { opacity: .4; }
+  .toys.off button { pointer-events: none; }
+
+  /* 놀아주기 버튼 */
+  .toys { display: flex; justify-content: center; gap: 8px; width: 100%; }
+  .toys button {
+    flex: 1; max-width: 104px; padding: 8px 2px 7px; border: 4px solid #161616; border-radius: 22px; background: #fff; color: inherit;
+    font: inherit; font-size: 17px; line-height: 1.2; cursor: pointer; touch-action: manipulation; transition: transform .12s, background .2s;
+  }
+  .toys svg { display: block; height: 38px; margin: 0 auto 4px; }
+  .toys button:hover { background: #fff4c9; }
+  .toys button:active { transform: scale(.93); }
+  .toys button[aria-pressed="true"] { background: #ffd22e; }
+
+  /* 고양이 머리 모양 버튼 */
+  .go {
+    position: relative; margin-top: 34px; padding: 18px 44px 20px; border-radius: 34px;
+    background: #161616; color: #fff; font-size: 24px; line-height: 1.2; text-decoration: none;
+    transition: background .2s;
+  }
+  .go::before, .go::after {
+    content: ""; position: absolute; z-index: -1; top: -26px; width: 46px; height: 50px; background: inherit;
+    clip-path: path("M4 50 L10 8 Q13 -3 22 5 L46 30 V50 Z"); transform-origin: 50% 100%; transition: transform .2s;
+  }
+  .go::before { left: 22px; }
+  .go::after { right: 22px; transform: scaleX(-1); }
+  .go:hover { background: #2743ff; }
+  .go:hover::before { transform: translateY(-5px) rotate(-6deg); }
+  .go:hover::after { transform: translateY(-5px) rotate(6deg) scaleX(-1); }
+  .wallstick { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+  body > :not(.wallstick) { position: relative; }
+  @media (max-width: 860px) { .st.wide { display: none; } .st.edge { width: 84px !important; top: 96px !important; } .st.edge[data-s="open"] { top: auto !important; bottom: 14px; left: -8px !important; } .st.edge[data-s="stamp"] { right: -6px !important; } }
+  :focus-visible { outline: 4px solid #d0233f; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="a-headset" stroke-linecap="round" fill="none"><path stroke="#161616" stroke-width="44" d="M268 372C246 186 620 186 598 372"/><path stroke="#d0233f" stroke-width="22" d="M268 372C246 186 620 186 598 372"/>
+      <g fill="#d0233f" stroke="#161616" stroke-width="12"><rect x="228" y="328" width="66" height="116" rx="30"/><rect x="572" y="328" width="66" height="116" rx="30"/></g></g>
+    <g id="a-fist" stroke="#161616" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path fill="#d0233f" d="M-52-260H52V-120H-52Z"/><path fill="#fff" d="M-62-150H62V-112H-62Z"/><rect fill="#ffdcbd" x="-82" y="-126" width="164" height="126" rx="46"/><path fill="none" d="M-40-10v-44M0-6v-50M40-10v-44"/><path fill="#ffdcbd" d="M-76-82H18q22 0 22 20t-22 20H-60"/></g>
+    <g id="a-hand" stroke="#161616" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path fill="#d0233f" d="M40-60 96-190 176-156 122-24Z"/><path fill="#ffdcbd" d="M-112-46C-70-78-10-96 50-92 104-90 126-60 118-26 112-2 90 6 60 2 30-4 0-12-30-10-60-8-84 0-104-2-130-6-132-32-112-46Z"/><path fill="none" d="M-104-26q24-14 50-16M-90-6q20-12 44-14"/></g>
+    <g id="a-churu" stroke="#161616" stroke-width="10" stroke-linejoin="round"><path fill="#ffe9c9" d="M0-14 44-24V24L0 14Z"/><path fill="#d0233f" d="M44-24 78-46H300V46H78L44 24Z"/><path fill="#fff" stroke="none" d="M112-30H280V30H112Z"/><text x="196" y="19" text-anchor="middle" font-size="54" font-family="Jua" fill="#d0233f" stroke="none">츄르</text></g>
+  </defs></svg>
+  <div class="wallstick">
+    <i class="st edge" data-s="open" style="left:max(-14px, calc(50% - 560px));top:17%;width:200px;--r:-12deg"></i>
+    <i class="st wide" data-s="cup" style="left:max(4px, calc(50% - 440px));top:42%;width:104px;--r:-8deg"></i>
+    <i class="st wide" data-s="barcode" style="left:max(-20px, calc(50% - 600px));top:76%;width:180px;--r:7deg"></i>
+    <i class="st wide" data-s="bread" style="left:max(-10px, calc(50% - 600px));top:55%;width:130px;--r:14deg"></i>
+    <i class="st edge" data-s="stamp" style="right:max(-20px, calc(50% - 560px));top:14%;width:180px;--r:12deg"></i>
+    <i class="st wide" data-s="label" style="right:max(-20px, calc(50% - 590px));top:47%;width:220px;--r:-7deg"></i>
+    <i class="st wide" data-s="flower" style="right:max(0px, calc(50% - 430px));top:60%;width:120px;--r:10deg"></i>
+    <i class="st wide" data-s="ticket" style="right:max(-30px, calc(50% - 610px));top:79%;width:200px;--r:-9deg"></i>
+  </div>
+  <h1>장우 대신 인사드립니다</h1>
+  <div class="area"><div class="stage" id="stage">
+    <button id="again" type="button" aria-label="고양이 인사 다시 보기">
+      <video id="hello" src="cat/hello.mp4" poster="cat/poster.jpg" muted playsinline preload="auto"></video>
+    </button>
+    <p id="note" role="status"></p>
+    <div class="frame"><div class="puppet" id="puppet" aria-hidden="true">
+      <div class="dancer">
+        <img src="cat/base-cut.webp" alt="" class="tail"><img src="cat/base-cut.webp" alt="" class="body">
+        <img src="cat/shirt.webp" alt=""><img src="cat/pants.webp" alt=""><img src="cat/jacket.webp" alt=""><img src="cat/bow.webp" alt="">
+        <div class="head" id="head">
+          <img src="cat/base-cut.webp" alt=""><img src="cat/blush.webp" alt="" id="blush">
+          <svg viewBox="0 0 984 1280" stroke-linecap="round" stroke-linejoin="round">
+            <g class="face" fill="none" stroke="#fff" stroke-width="11">
+              <g class="e-happy"><path fill="#212121" stroke="none" d="M345 326h62v56h-62ZM466 326h62v56h-62Z"/><path d="M352 364q24-32 48 0M472 364q24-32 48 0"/></g>
+              <g class="e-hurt"><path fill="#212121" stroke="none" d="M345 326h62v56h-62ZM466 326h62v56h-62Z"/><path d="M352 334l44 20-44 20M520 334l-44 20 44 20"/>
+                <path fill="#7cc8ff" stroke="#161616" stroke-width="6" d="M348 388q-18 27 0 36 18-9 0-36ZM524 388q18 27 0 36-18-9 0-36Z"/></g>
+              <g class="e-mad"><path fill="#212121" stroke="none" d="M345 326h62v24h-62ZM466 326h62v24h-62Z"/><path d="M346 332l52 20M526 332l-52 20"/>
+                <path stroke="#d0233f" stroke-width="12" d="M560 236q22 4 24-20M600 214q2 24 24 22M624 258q-24-2-22 22M582 280q0-24-22-22"/></g>
+              <g class="tongue"><path fill="#ff7da6" stroke="#000" stroke-width="7" d="M416 444h44v26a22 22 0 0 1-44 0Z"/></g>
+            </g>
+            <g fill="#ff9dc0" stroke="#161616" stroke-width="9">
+              <circle class="lump" cx="433" cy="118" r="24"/><circle class="lump" cx="433" cy="160" r="34"/>
+              <g class="lump"><circle cx="433" cy="222" r="50"/><path fill="none" stroke="#fff" stroke-width="13" d="M413 196l34 30M447 196l-34 30"/></g>
+            </g>
+            <g class="headset"><use href="#a-headset"/></g>
+          </svg>
+        </div>
+      </div>
+    </div></div>
+    <svg class="fx" viewBox="0 0 984 1280" aria-hidden="true">
+      <g id="star"><path fill="#ffd34d" stroke="#161616" stroke-width="9" stroke-linejoin="round" d="M0-130l28 72 66-40-22 72 78 26-78 26 22 72-66-40-28 72-28-72-66 40 22-72-78-26 78-26-22-72 66 40Z"/></g>
+      <g id="fist"><use href="#a-fist"/></g>
+      <g id="hand"><use href="#a-hand"/></g>
+      <g id="churu"><use href="#a-churu"/></g>
+    </svg>
+    <span id="say" role="status"></span>
+  </div></div>
+  <div class="toys">
+    <button type="button" data-toy="music" aria-pressed="false"><svg viewBox="215 195 436 260" aria-hidden="true"><use href="#a-headset"/></svg>헤드셋</button>
+    <button type="button" data-toy="churu"><svg viewBox="-12 -150 330 200" aria-hidden="true"><use href="#a-churu" transform="rotate(-18)"/></svg>츄르</button>
+    <button type="button" data-toy="bonk"><svg viewBox="-95 -215 190 230" aria-hidden="true"><use href="#a-fist"/></svg>꿀밤</button>
+    <button type="button" data-toy="pet"><svg viewBox="-135 -165 290 180" aria-hidden="true"><use href="#a-hand"/></svg>쓰담쓰담</button>
+  </div>
+  <a class="go" href="insa.html">자기소개 보러가기</a>
+<script src="stickers.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const hello = $("hello"), stage = $("stage"), puppet = $("puppet"), say = $("say");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lumps = [...document.querySelectorAll(".lump")].reverse();
+  let hits = 0, bonks = 0, turn = 0, running = [];
+
+  // 새 버튼을 누르면 하던 동작을 멈추고 바로 다음 동작으로 넘어간다
+  function begin() {
+    running.forEach(a => a.cancel());
+    running = [];
+    puppet.classList.remove("love", "hurt", "eat");
+    puppet.classList.add("busy");
+    hello.pause();
+    stage.classList.add("playing");
+    say.textContent = "";
+    return ++turn;
+  }
+  function move(target, frames, options) {
+    if (calm) return;
+    const a = target.animate(frames, { easing: "ease-in-out", ...options });
+    running.push(a);
+  }
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const at = (x, y, rest = "") => `translate(${x}px, ${y}px) ${rest}`;
+  function puff(chars, color, left = 44, top = 14) {
+    if (calm) return;
+    [...chars].forEach((c, i) => {
+      const s = document.createElement("span");
+      s.className = "puff";
+      s.textContent = c;
+      s.style.cssText = `color:${color}; left:${left + (i - (chars.length - 1) / 2) * 15}%; top:${top}%`;
+      stage.append(s);
+      s.animate([{ opacity: 0, transform: "translateY(40%) scale(.5)" }, { opacity: 1, offset: .3 }, { opacity: 0, transform: `translateY(-190%) rotate(${i % 2 ? 18 : -18}deg)` }],
+        { duration: 1300, delay: i * 160, fill: "backwards", easing: "ease-out" }).onfinish = () => s.remove();
+    });
+  }
+  const end = me => { if (me === turn) { puppet.classList.remove("busy", "love", "hurt", "eat"); say.textContent = ""; } };
+  function setMusic(on) {
+    puppet.classList.toggle("music", on);
+    document.querySelector("[data-toy=music]").setAttribute("aria-pressed", on);
+  }
+  const isMad = () => puppet.classList.contains("mad");
+  async function refuse(me, words) {
+    say.textContent = words;
+    move($("head"), [{ transform: "none" }, { transform: "rotate(-9deg)" }, { transform: "rotate(9deg)" }, { transform: "rotate(-9deg)" }, { transform: "none" }], { duration: 700 });
+    await wait(1600);
+    end(me);
+  }
+
+  // 삐져서 나갔다가, 빼꼼 보고, 돌아와서 다시 인사한다. 그동안 버튼은 잠근다
+  const toyBox = document.querySelector(".toys");
+  let locked = false;
+  function lock(on) {
+    locked = on;
+    toyBox.classList.toggle("off", on);
+    toyBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-disabled", on));
+    $("again").setAttribute("aria-disabled", on);
+  }
+  // from%에서 to%까지 뒤뚱뒤뚱 걷기
+  const walk = (from, to, steps, duration) => move(puppet, Array.from({ length: steps + 1 }, (_, i) => ({
+    transform: `translate(${from + (to - from) * i / steps}%, ${i % 2 ? -2.5 : 0}%) rotate(${i === 0 || i === steps ? 0 : i % 2 ? 6 : -6}deg)` })), { duration, fill: "forwards", easing: "linear" });
+  async function runAway() {
+    puppet.classList.add("mad");
+    setMusic(false);
+    say.textContent = "아야!!!";
+    await wait(900);
+    puppet.classList.remove("hurt");
+    say.textContent = "나 갈래요!!";
+    await wait(1100);
+    say.textContent = "";
+    stage.classList.add("away");
+    walk(0, 90, 9, 1900);
+    await wait(calm ? 0 : 1900);
+    stage.classList.add("gone");
+    $("note").textContent = "깜냥이가\n삐져서 나갔어요…";
+    await wait(2200);
+    $("note").textContent = "";
+    // 빼꼼
+    puppet.classList.remove("mad");
+    lumps.forEach(l => l.classList.remove("on"));
+    stage.classList.remove("gone");
+    stage.classList.add("peek");
+    move(puppet, [{ transform: "translate(90%, 0) rotate(0deg)" }, { transform: "translate(51%, 0) rotate(-15deg)" }], { duration: 600, fill: "forwards", easing: "ease-out" });
+    await wait(700);
+    say.textContent = "이제 안 때릴 거죠?";
+    await wait(1900);
+    say.textContent = "";
+    stage.classList.remove("peek");
+    walk(51, 0, 7, 1500);
+    await wait(calm ? 0 : 1500);
+    say.textContent = "다시 인사할게요!";
+    await wait(1100);
+    stage.classList.remove("away");
+    lock(false);
+    greet();
+  }
+
+  const toys = {
+    async music(me) {
+      if (isMad()) return refuse(me, "흥! 안 들어");
+      const on = !puppet.classList.contains("music");
+      setMusic(on);
+      if (on) { say.textContent = "둠칫 둠칫"; await wait(450); if (me === turn) puppet.classList.remove("busy"); }
+      await wait(900);
+      end(me);
+    },
+
+    async churu(me) {
+      const sorry = hits > 0;
+      const near = at(462, 452, "rotate(-18deg)");
+      move($("churu"), [
+        { opacity: 1, transform: at(1050, 300, "rotate(-18deg)") }, { opacity: 1, transform: near, offset: .16, easing: "linear" },
+        ...[.3, .44, .58, .72, .86].map((offset, i) => ({ opacity: 1, transform: near + (i % 2 ? "" : " translateX(-10px) scaleX(.94)"), offset })),
+        { opacity: 1, transform: at(1100, 260, "rotate(-18deg)") }], { duration: 3200 });
+      await wait(480);
+      if (me !== turn) return;
+      puppet.classList.add("eat", "love");
+      puppet.classList.remove("mad");
+      say.textContent = "냠냠냠";
+      move($("head"), [{ transform: "none" }, { transform: "translateY(1%) rotate(3deg)" }], { duration: 320, iterations: 7, direction: "alternate" });
+      // 츄르를 먹으면 혹이 하나씩 가라앉는다
+      bonks = 0;
+      while (hits) { await wait(450); if (me !== turn) return; lumps[--hits].classList.remove("on"); }
+      await wait(1100);
+      if (me !== turn) return;
+      puppet.classList.remove("eat");
+      say.textContent = sorry ? "용서해 줄게요" : "하나 더!";
+      puff("♥♥♥", "#ff5c93");
+      await wait(1500);
+      end(me);
+    },
+
+    async bonk(me) {
+      const leaving = ++bonks >= 5;
+      if (leaving) lock(true);
+      move($("fist"), [
+        { opacity: 1, transform: at(560, -40, "rotate(24deg)") }, { opacity: 1, transform: at(590, -110, "rotate(34deg)"), offset: .4, easing: "ease-in" },
+        { opacity: 1, transform: at(433, 236 - hits * 34), offset: .62 }, { opacity: 1, transform: at(433, 236 - hits * 34), offset: .74 },
+        { opacity: 0, transform: at(560, -120, "rotate(24deg)") }], { duration: 620 });
+      await wait(calm ? 0 : 385);
+      if (me !== turn) return;
+      puppet.classList.add("hurt");
+      move(puppet, [{ transform: "scale(1.12, .8)" }, { transform: "scale(.95, 1.06)" }, { transform: "scale(1.03, .97)" }, { transform: "none" }], { duration: 420, easing: "ease-out" });
+      move($("star"), [{ opacity: 1, transform: at(433, 215, "scale(.4)") }, { opacity: 1, transform: at(433, 215, "scale(1.25) rotate(14deg)"), offset: .5 }, { opacity: 0, transform: at(433, 215, "scale(1.5) rotate(20deg)") }], { duration: 380 });
+      while (hits < Math.min(3, bonks)) lumps[hits++].classList.add("on");
+      say.textContent = ["", "아야!", "또 때려?!", "이제 삐졌어요"][isMad() ? 1 : hits];
+      if (leaving) return runAway();
+      if (hits === 3) { puppet.classList.add("mad"); setMusic(false); }
+      await wait(1300);
+      if (me !== turn) return;
+      puppet.classList.remove("hurt");
+      if (isMad()) { say.textContent = "흥! 츄르 줘요"; await wait(1500); }
+      end(me);
+    },
+
+    async pet(me) {
+      const y = 262 - hits * 40;
+      move($("hand"), [
+        { opacity: 0, transform: at(620, y - 150) }, { opacity: 1, transform: at(500, y), offset: .12 },
+        ...[.27, .42, .57, .72, .87].map((offset, i) => ({ opacity: 1, transform: at(i % 2 ? 505 : 365, y + (i % 2 ? 0 : 6), i % 2 ? "rotate(4deg)" : "rotate(-6deg)"), offset })),
+        { opacity: 0, transform: at(620, y - 170) }], { duration: 2600 });
+      if (isMad()) { await wait(500); return me === turn && refuse(me, "흥! 만지지 마요"); }
+      await wait(300);
+      if (me !== turn) return;
+      puppet.classList.add("love");
+      say.textContent = "골골골";
+      move($("head"), [{ transform: "translateY(.6%) rotate(5deg)" }, { transform: "translateY(.6%) rotate(-5deg)" }], { duration: 390, iterations: 5, direction: "alternate" });
+      puff("♥♥♥", "#ff5c93");
+      await wait(1100);
+      if (me === turn) puff("♥♥", "#ff5c93");
+      await wait(1200);
+      end(me);
+    }
+  };
+  // 헤드셋을 끼고 있는 동안 음표가 계속 떠오른다
+  setInterval(() => { if (puppet.matches(".music:not(.busy)") && !document.hidden) puff("♪♫", "#d0233f", 44, 12); }, 1500);
+  document.querySelectorAll("[data-toy]").forEach(b => b.onclick = () => { if (!locked) toys[b.dataset.toy](begin()); });
+
+  // 고양이를 누르면 처음 인사 영상으로 돌아간다
+  function greet() {
+    begin();
+    end(turn);
+    hits = bonks = 0;
+    lumps.forEach(l => l.classList.remove("on"));
+    puppet.classList.remove("mad");
+    setMusic(false);
+    stage.classList.remove("playing");
+    hello.currentTime = 0;
+    hello.play().catch(() => {});
+  }
+  if (!calm) greet();
+  $("again").onclick = () => { if (!locked) greet(); };
+</script>
+
+</body>
+</html>
