@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이다하의 홈페이지</title>
+    <style>
+        /* 동글동글한 주아체 (fonts 폴더의 파일 사용) */
+        @font-face {
+            font-family: "Jua";
+            src: url("fonts/Jua-Regular.ttf") format("truetype");
+            font-display: swap;
+        }
+
+        :root {
+            --cream: #fff8ec;
+            --cream-deep: #f6ead3;
+            --tuxedo: #2b2522;
+            --white: #ffffff;
+            --cheese: #f2a03d;
+            --cheese-dark: #cc7424;
+            --cheese-light: #fbd9a8;
+            --pink: #f4a3a8;
+            --text-soft: #7a6a5d;
+            --round: "Jua", "Malgun Gothic", sans-serif;
+            --body: "Jua", "Malgun Gothic", sans-serif;
+            /* 뾰족한 화살표 + 뒤따라오는 고양이 발바닥 커서 (누를 수 있는 곳: 치즈색) */
+            --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='translate(24.5 24.5) rotate(-35) scale(0.85) translate(-16 -17.5)'%3E%3Cdefs%3E%3CradialGradient id='f' cx='50%' cy='45%' r='60%'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23efe8e2'/%3E%3C/radialGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffcdc4'/%3E%3Cstop offset='1' stop-color='%23ec918a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 30 C3.6 24 2.8 18 3.6 14 C4.2 10.6 6.2 9 8.4 9 C9 6.2 11 4.4 13.4 4.4 C14.8 4.4 15.6 4.9 16 5.4 C16.4 4.9 17.2 4.4 18.6 4.4 C21 4.4 23 6.2 23.6 9 C25.8 9 27.8 10.6 28.4 14 C29.2 18 28.4 24 26 30 C21 31.5 11 31.5 6 30 Z' fill='url(%23f)' stroke='%23c4b8ae' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cg fill='url(%23b)' stroke='%23d98078' stroke-width='0.45'%3E%3Cellipse cx='7.7' cy='15.6' rx='2.4' ry='3.1' transform='rotate(-25 7.7 15.6)'/%3E%3Cellipse cx='12.8' cy='10.2' rx='2.6' ry='3.4' transform='rotate(-8 12.8 10.2)'/%3E%3Cellipse cx='19.2' cy='10.2' rx='2.6' ry='3.4' transform='rotate(8 19.2 10.2)'/%3E%3Cellipse cx='24.3' cy='15.6' rx='2.4' ry='3.1' transform='rotate(25 24.3 15.6)'/%3E%3Cpath d='M16 16.4 C19.8 16.4 22.4 19.2 22.7 22.2 C22.9 24.6 21.6 26.3 19.8 26.1 C19.2 26 18.7 25.7 18.3 25.4 C17.8 26.3 17 26.8 16 26.8 C15 26.8 14.2 26.3 13.7 25.4 C13.3 25.7 12.8 26 12.2 26.1 C10.4 26.3 9.1 24.6 9.3 22.2 C9.6 19.2 12.2 16.4 16 16.4 Z'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='0.75'%3E%3Cellipse cx='7' cy='14.3' rx='0.7' ry='1.1' transform='rotate(-25 7 14.3)'/%3E%3Cellipse cx='12.2' cy='8.6' rx='0.8' ry='1.2'/%3E%3Cellipse cx='18.6' cy='8.6' rx='0.8' ry='1.2'/%3E%3Cellipse cx='23.6' cy='14.3' rx='0.7' ry='1.1' transform='rotate(25 23.6 14.3)'/%3E%3Cellipse cx='14' cy='18.8' rx='1.8' ry='1'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M1.5 1.5 L1.5 14.5 L5 11.2 L7.4 16 L9.6 15 L7.2 10.3 L12 10 Z' fill='%23ffffff' stroke='%234a3a33' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
+            --paw-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='translate(24.5 24.5) rotate(-35) scale(0.85) translate(-16 -17.5)'%3E%3Cdefs%3E%3CradialGradient id='f' cx='50%' cy='45%' r='60%'%3E%3Cstop offset='0' stop-color='%23fff3e2'/%3E%3Cstop offset='1' stop-color='%23fbd9a8'/%3E%3C/radialGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffcdc4'/%3E%3Cstop offset='1' stop-color='%23ec918a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 30 C3.6 24 2.8 18 3.6 14 C4.2 10.6 6.2 9 8.4 9 C9 6.2 11 4.4 13.4 4.4 C14.8 4.4 15.6 4.9 16 5.4 C16.4 4.9 17.2 4.4 18.6 4.4 C21 4.4 23 6.2 23.6 9 C25.8 9 27.8 10.6 28.4 14 C29.2 18 28.4 24 26 30 C21 31.5 11 31.5 6 30 Z' fill='url(%23f)' stroke='%23cc7424' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cg fill='url(%23b)' stroke='%23d98078' stroke-width='0.45'%3E%3Cellipse cx='7.7' cy='15.6' rx='2.4' ry='3.1' transform='rotate(-25 7.7 15.6)'/%3E%3Cellipse cx='12.8' cy='10.2' rx='2.6' ry='3.4' transform='rotate(-8 12.8 10.2)'/%3E%3Cellipse cx='19.2' cy='10.2' rx='2.6' ry='3.4' transform='rotate(8 19.2 10.2)'/%3E%3Cellipse cx='24.3' cy='15.6' rx='2.4' ry='3.1' transform='rotate(25 24.3 15.6)'/%3E%3Cpath d='M16 16.4 C19.8 16.4 22.4 19.2 22.7 22.2 C22.9 24.6 21.6 26.3 19.8 26.1 C19.2 26 18.7 25.7 18.3 25.4 C17.8 26.3 17 26.8 16 26.8 C15 26.8 14.2 26.3 13.7 25.4 C13.3 25.7 12.8 26 12.2 26.1 C10.4 26.3 9.1 24.6 9.3 22.2 C9.6 19.2 12.2 16.4 16 16.4 Z'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='0.75'%3E%3Cellipse cx='7' cy='14.3' rx='0.7' ry='1.1' transform='rotate(-25 7 14.3)'/%3E%3Cellipse cx='12.2' cy='8.6' rx='0.8' ry='1.2'/%3E%3Cellipse cx='18.6' cy='8.6' rx='0.8' ry='1.2'/%3E%3Cellipse cx='23.6' cy='14.3' rx='0.7' ry='1.1' transform='rotate(25 23.6 14.3)'/%3E%3Cellipse cx='14' cy='18.8' rx='1.8' ry='1'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M1.5 1.5 L1.5 14.5 L5 11.2 L7.4 16 L9.6 15 L7.2 10.3 L12 10 Z' fill='%23f2a03d' stroke='%236b5446' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            cursor: var(--paw), auto;
+        }
+
+        body {
+            /* 크림색 바탕 + 은은한 발자국 무늬 */
+            background-color: var(--cream);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23f2a03d' opacity='0.08'%3E%3Cellipse cx='30' cy='38' rx='8' ry='7'/%3E%3Ccircle cx='20' cy='27' r='3.5'/%3E%3Ccircle cx='27' cy='22' r='3.5'/%3E%3Ccircle cx='35' cy='22' r='3.5'/%3E%3Ccircle cx='41' cy='28' r='3.5'/%3E%3C/g%3E%3Cg fill='%232b2522' opacity='0.045'%3E%3Cellipse cx='88' cy='96' rx='8' ry='7'/%3E%3Ccircle cx='78' cy='85' r='3.5'/%3E%3Ccircle cx='85' cy='80' r='3.5'/%3E%3Ccircle cx='93' cy='80' r='3.5'/%3E%3Ccircle cx='99' cy='86' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+            color: var(--tuxedo);
+            font-family: var(--body);
+            line-height: 1.7;
+        }
+
+        /* ---------- 상단 소개 ---------- */
+        header {
+            text-align: center;
+            padding: 56px 20px 44px;
+        }
+
+        .cats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 18px;
+        }
+
+        .cats svg {
+            width: 110px;
+            height: 110px;
+            transform-origin: 50% 90%;
+            animation: wiggle 3.2s ease-in-out infinite;
+            cursor: var(--paw-hover), pointer;
+            transition: transform 0.2s;
+        }
+
+        .cats svg:nth-child(2) {
+            animation-delay: -1.6s;
+        }
+
+        .cats svg:hover {
+            animation: hop 0.6s ease;
+        }
+
+        /* 고양이 살랑살랑 */
+        @keyframes wiggle {
+            0%, 60%, 100% { transform: rotate(0deg); }
+            70% { transform: rotate(-7deg); }
+            80% { transform: rotate(6deg); }
+            90% { transform: rotate(-3deg); }
+        }
+
+        /* 마우스 올리면 콩 하고 점프 */
+        @keyframes hop {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-14px) scale(1.05, 0.97); }
+            70% { transform: translateY(0) scale(1.06, 0.92); }
+        }
+
+        header h1 {
+            font-family: var(--round);
+            font-weight: 400;
+            font-size: 2.6rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* 이름 반짝반짝 */
+        .name {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(110deg, var(--cheese) 0%, var(--cheese) 40%, #ffe7b8 50%, var(--cheese) 60%, var(--cheese-dark) 100%);
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from { background-position: 100% 0; }
+            to { background-position: -150% 0; }
+        }
+
+        .name::before,
+        .name::after {
+            content: "✦";
+            position: absolute;
+            color: var(--cheese);
+            font-size: 0.9rem;
+            animation: twinkle 1.8s ease-in-out infinite;
+        }
+
+        .name::before {
+            top: -6px;
+            left: -14px;
+        }
+
+        .name::after {
+            bottom: 2px;
+            right: -16px;
+            font-size: 0.7rem;
+            animation-delay: -0.9s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(45deg); }
+        }
+
+        /* 말풍선 한 줄 소개 */
+        .tagline {
+            position: relative;
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 22px;
+            background: var(--white);
+            border: 2px solid var(--tuxedo);
+            border-radius: 999px;
+            font-size: 1.1rem;
+            box-shadow: 3px 3px 0 var(--cheese-light);
+        }
+
+        .tagline::before {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            background: var(--white);
+            border-left: 2px solid var(--tuxedo);
+            border-top: 2px solid var(--tuxedo);
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        /* 치즈 고양이 줄무늬 구분선 */
+        .stripe {
+            height: 14px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cheese) 0 28px,
+                var(--cheese-light) 28px 56px
+            );
+        }
+
+        /* ---------- 카드 ---------- */
+        main {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 64px 20px 72px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 44px 28px;
+        }
+
+        .card {
+            --ear: var(--tuxedo);
+            --head: var(--tuxedo);
+            --head-text: var(--white);
+            --shadow: var(--tuxedo);
+            position: relative;
+            isolation: isolate;
+            background: var(--white);
+            border: 2px solid var(--tuxedo);
+            border-radius: 24px;
+            box-shadow: 6px 6px 0 var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card.cheese {
+            --ear: var(--cheese);
+            --head: var(--cheese);
+            --head-text: var(--tuxedo);
+            --shadow: var(--cheese);
+        }
+
+        /* 카드 위 고양이 귀 */
+        .card::before,
+        .card::after {
+            content: "";
+            position: absolute;
+            top: -13px;
+            z-index: -1;
+            width: 30px;
+            height: 30px;
+            background: var(--ear);
+            border: 2px solid var(--tuxedo);
+            border-radius: 7px 2px;
+            transition: transform 0.25s ease;
+        }
+
+        .card::before {
+            left: 26px;
+            transform: rotate(45deg);
+        }
+
+        .card::after {
+            right: 26px;
+            transform: rotate(45deg);
+        }
+
+        /* 마우스 올리면 살짝 떠오르고 귀가 쫑긋 */
+        .card:hover {
+            transform: translate(-3px, -5px);
+            box-shadow: 10px 12px 0 var(--shadow);
+        }
+
+        .card:hover::before {
+            transform: rotate(35deg) translateY(-3px);
+        }
+
+        .card:hover::after {
+            transform: rotate(55deg) translateY(-3px);
+        }
+
+        .card h2 {
+            font-family: var(--round);
+            font-weight: 400;
+            background: var(--head);
+            color: var(--head-text);
+            font-size: 1.2rem;
+            padding: 12px 22px;
+            border-radius: 21px 21px 0 0;
+        }
+
+        .card .body {
+            padding: 20px 22px 24px;
+        }
+
+        .card.wide {
+            grid-column: 1 / -1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .tags li {
+            border: 2px solid var(--tuxedo);
+            border-radius: 999px;
+            padding: 6px 16px;
+            transition: transform 0.2s;
+        }
+
+        .tags li:nth-child(1) { background: var(--cream-deep); }
+        .tags li:nth-child(2) { background: var(--cheese-light); }
+        .tags li:nth-child(3) { background: #fde1e3; }
+
+        .tags li:hover {
+            transform: translateY(-3px) rotate(-3deg);
+        }
+
+        .idol {
+            list-style: none;
+        }
+
+        .idol li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .idol li + li {
+            margin-top: 12px;
+        }
+
+        .idol .label {
+            font-size: 0.8rem;
+            background: var(--cream-deep);
+            border-radius: 999px;
+            padding: 2px 12px;
+            color: var(--text-soft);
+        }
+
+        .idol strong {
+            font-family: var(--round);
+            font-weight: 400;
+            font-size: 1.25rem;
+        }
+
+        /* ---------- 옆으로 넘기는 슬라이드 ---------- */
+        .slider {
+            position: relative;
+            margin-top: 16px;
+        }
+
+        .slides {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            border: 2px solid var(--tuxedo);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--cheese-light);
+            background: var(--cream-deep);
+        }
+
+        .slides::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .slide img,
+        .slide .ph {
+            display: block;
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            object-position: center 15%;
+        }
+
+        /* 사진이 아직 없을 때 보여 주는 자리 */
+        .ph {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background:
+                repeating-linear-gradient(45deg, transparent 0 14px, rgba(242, 160, 61, 0.12) 14px 28px),
+                var(--cream);
+            color: var(--text-soft);
+            font-family: var(--round);
+        }
+
+        .ph b {
+            font-size: 2.6rem;
+            font-weight: 400;
+        }
+
+        /* 사진 위에 얹는 이름표 */
+        .slide figcaption {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            padding: 4px 14px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid var(--tuxedo);
+            border-radius: 999px;
+            font-family: var(--round);
+            font-size: 1.05rem;
+        }
+
+        .slide figcaption small {
+            margin-left: 4px;
+            color: var(--text-soft);
+            font-size: 0.8rem;
+        }
+
+        /* 좌우 화살표 */
+        .slider .nav {
+            position: absolute;
+            top: 150px;
+            width: 38px;
+            height: 38px;
+            border: 2px solid var(--tuxedo);
+            border-radius: 50%;
+            background: var(--white);
+            box-shadow: 0 3px 0 var(--tuxedo);
+            font-family: var(--round);
+            font-size: 1.4rem;
+            line-height: 1;
+            color: var(--tuxedo);
+            cursor: var(--paw-hover), pointer;
+            translate: 0 -50%;
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+        }
+
+        .slider .prev { left: -10px; }
+        .slider .next { right: -10px; }
+
+        .slider .nav:hover {
+            background: var(--cheese-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 var(--tuxedo);
+        }
+
+        .slider .nav:disabled {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* 아래 점 */
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .dots button {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 2px solid var(--tuxedo);
+            border-radius: 999px;
+            background: var(--white);
+            cursor: var(--paw-hover), pointer;
+            transition: width 0.25s, background 0.25s;
+        }
+
+        .dots button[aria-current="true"] {
+            width: 26px;
+            background: var(--cheese);
+        }
+
+        /* 태그를 누르면 해당 사진으로 이동 */
+        .tags button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: 0;
+            cursor: var(--paw-hover), pointer;
+        }
+
+        .tags li.on {
+            outline: 3px solid var(--cheese);
+            outline-offset: 2px;
+        }
+
+        /* 한 장짜리 사진 (관심 분야) */
+        .pic {
+            margin-top: 16px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--tuxedo);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--cheese-light);
+        }
+
+        .pic img,
+        .pic .ph {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        /* 장래 희망 그림 */
+        .dream-art {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-top: 16px;
+            border: 2px solid var(--tuxedo);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--cheese-light);
+        }
+
+        .dream-art .tail {
+            transform-origin: 330px 198px;
+            animation: tail 2.4s ease-in-out infinite;
+        }
+
+        .dream-art .steam {
+            animation: steam 2.6s ease-in-out infinite;
+        }
+
+        .dream-art .heart {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: heart 2.2s ease-in-out infinite;
+        }
+
+        .dream-art .h2 {
+            animation-delay: -1.1s;
+        }
+
+        .dream-art .spark {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        .dream-art .s2 {
+            animation-delay: -1s;
+        }
+
+        @keyframes tail {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(14deg); }
+        }
+
+        @keyframes steam {
+            0% { opacity: 0; transform: translateY(4px); }
+            40% { opacity: 0.8; }
+            100% { opacity: 0; transform: translateY(-10px); }
+        }
+
+        @keyframes heart {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-6px) scale(1.12); }
+        }
+
+        /* 출처 표시 */
+        .credit {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: var(--text-soft);
+        }
+
+        .credit a {
+            color: inherit;
+        }
+
+        .big {
+            font-family: var(--round);
+            font-size: 1.25rem;
+        }
+
+        .sub {
+            margin-top: 6px;
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        /* ---------- 사진첩 ---------- */
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .photos figure {
+            text-align: center;
+        }
+
+        .photo-frame {
+            overflow: hidden;
+            border-radius: 20px;
+            border: 2px solid var(--tuxedo);
+            box-shadow: 4px 4px 0 var(--cheese-light);
+        }
+
+        .photo-frame img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        /* 마우스 올리면 사진 살짝 확대 */
+        .photo-frame:hover img {
+            transform: scale(1.08);
+        }
+
+        .photos figcaption {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 2px 16px;
+            font-family: var(--round);
+            font-size: 1.2rem;
+            background: var(--cream-deep);
+            border-radius: 999px;
+        }
+
+        /* ---------- 스크롤하면 스르륵 등장 ---------- */
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            transition-delay: var(--delay, 0s);
+        }
+
+        .js .reveal.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* 등장이 끝난 카드는 hover 효과가 바로 반응하도록 */
+        .js .card.reveal.show {
+            transition: opacity 0.7s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* ---------- 푸터 ---------- */
+        footer {
+            text-align: center;
+            padding: 28px 20px 40px;
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+
+        .paws span {
+            display: inline-block;
+            margin: 0 4px;
+            animation: step 1.8s ease-in-out infinite;
+        }
+
+        .paws span:nth-child(2) { animation-delay: 0.3s; }
+        .paws span:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes step {
+            0%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+
+        /* ================= 입체감 & 풍성함 ================= */
+
+        /* 상단 배경에 몽글몽글한 빛 번짐 */
+        header {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding-top: 72px;
+            padding-bottom: 60px;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: -20% -10%;
+            z-index: -1;
+            background:
+                radial-gradient(closest-side at 30% 45%, rgba(251, 217, 168, 0.9), transparent),
+                radial-gradient(closest-side at 72% 35%, rgba(244, 163, 168, 0.45), transparent),
+                radial-gradient(closest-side at 55% 80%, rgba(255, 255, 255, 0.9), transparent);
+            filter: blur(30px);
+        }
+
+        /* 떠다니는 장식 */
+        .floaties span {
+            position: absolute;
+            left: var(--x);
+            top: var(--y);
+            z-index: -1;
+            font-size: var(--s);
+            filter: drop-shadow(0 6px 6px rgba(43, 37, 34, 0.18));
+            animation: floaty var(--t) ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0) rotate(-6deg); }
+            50% { transform: translateY(-16px) rotate(6deg); }
+        }
+
+        /* 고양이 발밑 그림자 */
+        .cat {
+            position: relative;
+        }
+
+        .cat::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 4px;
+            width: 64%;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(43, 37, 34, 0.16);
+            filter: blur(3px);
+            transform: translateX(-50%);
+            animation: shadow-pulse 3.2s ease-in-out infinite;
+        }
+
+        .cat:nth-child(2) svg,
+        .cat:nth-child(2)::after {
+            animation-delay: -1.6s;
+        }
+
+        .cats svg {
+            filter: drop-shadow(0 8px 10px rgba(43, 37, 34, 0.15));
+        }
+
+        /* 마우스를 올리면 두 고양이 모두 지연 없이 콩 점프 */
+        .cats .cat svg:hover {
+            animation: hop 0.6s ease;
+            animation-delay: 0s;
+        }
+
+        @keyframes shadow-pulse {
+            0%, 60%, 100% { transform: translateX(-50%) scaleX(1); }
+            75% { transform: translateX(-50%) scaleX(0.85); }
+        }
+
+        /* 글자에 도톰한 그림자 */
+        header h1 {
+            text-shadow: 3px 3px 0 var(--white), 5px 5px 0 var(--cheese-light);
+        }
+
+        .name {
+            text-shadow: none;
+            filter: drop-shadow(3px 3px 0 var(--white)) drop-shadow(2px 2px 0 var(--cheese-light));
+        }
+
+        .tagline {
+            box-shadow: 4px 4px 0 var(--cheese-light), 0 12px 24px -8px rgba(43, 37, 34, 0.25);
+        }
+
+        .stripe {
+            position: relative;
+            box-shadow: 0 4px 10px rgba(204, 116, 36, 0.18);
+        }
+
+        /* 카드: 겹겹이 그림자 + 마우스 따라 기울어지는 3D */
+        .card {
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+            box-shadow:
+                6px 6px 0 var(--shadow),
+                0 20px 34px -14px rgba(43, 37, 34, 0.35);
+            background: linear-gradient(180deg, #ffffff 0%, #fffaf2 100%);
+        }
+
+        .card:hover {
+            --lift: -6px;
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift));
+            box-shadow:
+                9px 10px 0 var(--shadow),
+                0 30px 44px -14px rgba(43, 37, 34, 0.4);
+        }
+
+        /* 카드 머리에 반짝이는 광택 */
+        .card h2 {
+            background: linear-gradient(180deg, color-mix(in srgb, var(--head) 82%, #ffffff) 0%, var(--head) 55%);
+            box-shadow:
+                inset 0 2px 0 rgba(255, 255, 255, 0.28),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .card.cheese h2 {
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        /* 말랑한 버튼 같은 태그 */
+        .tags li {
+            box-shadow: 0 4px 0 var(--tuxedo);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .tags li:hover {
+            transform: translateY(-3px) rotate(-3deg);
+            box-shadow: 0 7px 0 var(--tuxedo);
+        }
+
+        .tags li:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--tuxedo);
+        }
+
+        .idol .label {
+            box-shadow: inset 0 -2px 0 rgba(43, 37, 34, 0.1);
+        }
+
+        /* 사진: 테이프 붙인 폴라로이드 */
+        .photos {
+            gap: 36px;
+            padding: 12px 8px 4px;
+        }
+
+        .photos figure {
+            position: relative;
+            background: var(--white);
+            border: 2px solid var(--tuxedo);
+            border-radius: 14px;
+            padding: 12px 12px 14px;
+            box-shadow:
+                5px 5px 0 var(--cheese-light),
+                0 18px 30px -12px rgba(43, 37, 34, 0.35);
+            transform: rotate(-2.5deg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .photos figure:nth-child(2) {
+            transform: rotate(2.5deg);
+        }
+
+        .photos figure:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.02);
+            box-shadow:
+                7px 7px 0 var(--cheese-light),
+                0 28px 40px -14px rgba(43, 37, 34, 0.4);
+        }
+
+        .photos figure::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 90px;
+            height: 24px;
+            background: rgba(251, 217, 168, 0.85);
+            border: 1px dashed rgba(204, 116, 36, 0.5);
+            transform: translateX(-50%) rotate(-4deg);
+            z-index: 1;
+        }
+
+        .photos figure:nth-child(2)::before {
+            background: rgba(244, 163, 168, 0.7);
+            transform: translateX(-50%) rotate(5deg);
+        }
+
+        .photo-frame {
+            border-radius: 10px;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+        }
+
+        .photos figcaption {
+            background: none;
+        }
+
+        /* 스크롤 등장은 translate로 (3D 기울기와 겹치지 않게) */
+        .js .reveal {
+            transform: none;
+            translate: 0 28px;
+            transition: opacity 0.7s ease, translate 0.7s ease;
+            transition-delay: var(--delay, 0s);
+        }
+
+        .js .card.reveal {
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+        }
+
+        .js .reveal.show {
+            translate: 0 0;
+        }
+
+        .js .card.reveal.show {
+            transition: opacity 0.7s ease, translate 0.7s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        /* ================= 말랑말랑 풍성하게 ================= */
+        :root {
+            --line: #5a4a42;
+            --cocoa: #6b5446;
+            --cocoa-light: #8a6e5c;
+            --lilac: #e9defa;
+            --mint: #dff3e6;
+            --peach: #ffe3d3;
+        }
+
+        /* 페이지 전체에 몽글몽글 떠다니는 파스텔 빛 */
+        .bg-blobs {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-blobs span {
+            position: absolute;
+            width: var(--w);
+            aspect-ratio: 1;
+            left: var(--x);
+            top: var(--y);
+            border-radius: 50%;
+            background: var(--c);
+            filter: blur(60px);
+            opacity: 0.55;
+            animation: drift var(--t, 18s) ease-in-out infinite alternate;
+        }
+
+        @keyframes drift {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(40px, -30px) scale(1.15); }
+        }
+
+        /* 구분선: 일자 줄무늬 대신 동글동글 구슬 가랜드 */
+        .stripe {
+            height: 26px;
+            box-shadow: none;
+            background:
+                radial-gradient(circle at 13px 13px, rgba(255, 255, 255, 0.9) 3px, transparent 3.5px) 0 0 / 26px 26px repeat-x,
+                radial-gradient(circle at 13px 13px, var(--cheese) 9px, transparent 9.5px) 0 0 / 52px 26px repeat-x,
+                radial-gradient(circle at 39px 13px, var(--pink) 9px, transparent 9.5px) 0 0 / 52px 26px repeat-x,
+                linear-gradient(transparent 11px, var(--cheese-light) 11px, var(--cheese-light) 15px, transparent 15px);
+            filter: drop-shadow(0 3px 2px rgba(204, 116, 36, 0.2));
+        }
+
+        /* 섹션 제목 */
+        .section-title {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-family: var(--round);
+            font-weight: 400;
+            font-size: 1.7rem;
+            margin-bottom: -10px;
+        }
+
+        .section-title span {
+            position: relative;
+            display: inline-block;
+            padding: 6px 28px;
+            background: var(--white);
+            border: 2px dashed var(--cheese);
+            border-radius: 999px;
+            box-shadow: 0 10px 24px -10px rgba(204, 116, 36, 0.45);
+        }
+
+        .section-title small {
+            display: block;
+            margin-top: 8px;
+            font-family: var(--body);
+            font-size: 0.95rem;
+            color: var(--text-soft);
+        }
+
+        /* 카드: 진한 테두리·검은 그림자 → 부드러운 테두리와 파스텔 그림자 */
+        .card {
+            --shadow: #e8d5c0;
+            --ear: var(--cocoa);
+            --head: var(--cocoa);
+            border-color: var(--line);
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 100% 100%, rgba(251, 217, 168, 0.35) 0 90px, transparent 91px),
+                linear-gradient(180deg, #ffffff 0%, #fffaf3 100%);
+            box-shadow:
+                0 7px 0 var(--shadow),
+                0 24px 40px -18px rgba(107, 84, 70, 0.45);
+        }
+
+        .card.cheese {
+            --shadow: #f7c98c;
+            --ear: var(--cheese);
+            --head: var(--cheese);
+            background:
+                radial-gradient(circle at 100% 100%, rgba(244, 163, 168, 0.22) 0 90px, transparent 91px),
+                linear-gradient(180deg, #ffffff 0%, #fff7ee 100%);
+        }
+
+        .card::before,
+        .card::after {
+            border-color: var(--line);
+            border-radius: 9px 3px;
+        }
+
+        .card:hover {
+            box-shadow:
+                0 11px 0 var(--shadow),
+                0 34px 50px -18px rgba(107, 84, 70, 0.5);
+        }
+
+        /* 카드 머리: 은은한 물방울 무늬 + 둥근 아랫단 */
+        .card h2 {
+            position: relative;
+            border-radius: 25px 25px 0 0;
+            /* 갈색 카드 머리: 얼룩 고양이 털 무늬 */
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='52' viewBox='0 0 180 52'%3E%3Cpath d='M0 0 H46 C42 10 28 14 24 24 C20 34 8 32 0 28 Z' fill='%233f2d24' opacity='0.55'/%3E%3Cpath d='M96 52 C98 38 110 30 124 32 C136 34 142 44 140 52 Z' fill='%233f2d24' opacity='0.5'/%3E%3Cpath d='M60 6 C70 0 86 4 88 14 C90 24 78 30 66 28 C54 26 52 12 60 6 Z' fill='%23d4955e' opacity='0.6'/%3E%3Cpath d='M14 40 C20 34 32 36 34 44 C35 50 30 52 26 52 H12 C10 48 10 44 14 40 Z' fill='%23d4955e' opacity='0.5'/%3E%3Cpath d='M150 4 C160 2 172 8 172 16 C172 24 162 28 154 24 C146 20 142 6 150 4 Z' fill='%23f6e6cf' opacity='0.45'/%3E%3Cpath d='M104 4 C108 0 116 2 116 8 C116 12 110 14 106 12 C102 10 101 7 104 4 Z' fill='%23f6e6cf' opacity='0.4'/%3E%3C/svg%3E"),
+                linear-gradient(180deg, color-mix(in srgb, var(--head) 80%, #ffffff) 0%, var(--head) 60%);
+            background-size: 180px 100%, auto;
+            background-repeat: repeat-x, no-repeat;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.45);
+        }
+
+        /* 주황 카드 머리: 누룽이 같은 치즈 태비 줄무늬 */
+        .card.cheese h2 {
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='52' viewBox='0 0 56 52'%3E%3Cpath d='M6 0 C11 10 8 20 13 32 C14 35 10 36 9 33 C4 21 6 10 2 0 Z' fill='%23c4691d' opacity='0.5'/%3E%3Cpath d='M28 0 C32 8 30 15 34 24 C35 27 31 28 30 25 C26 16 27 8 24 0 Z' fill='%23c4691d' opacity='0.45'/%3E%3Cpath d='M44 0 C47 6 46 11 49 17 C50 20 46 20 45 18 C42 12 43 6 41 0 Z' fill='%23ffd9a0' opacity='0.45'/%3E%3Cpath d='M18 52 C20 46 19 42 22 38 C23 36 26 37 25 39 C23 43 24 47 22 52 Z' fill='%23c4691d' opacity='0.35'/%3E%3C/svg%3E"),
+                linear-gradient(180deg, color-mix(in srgb, var(--head) 80%, #ffffff) 0%, var(--head) 60%);
+            background-size: 56px 100%, auto;
+        }
+
+        /* 카드 모서리 스티커 */
+        .sticker {
+            position: absolute;
+            top: -20px;
+            right: 76px;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            font-size: 1.4rem;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            box-shadow: 0 6px 12px -4px rgba(107, 84, 70, 0.35);
+            rotate: 12deg;
+            animation: bob 3.6s ease-in-out infinite;
+        }
+
+        .card:nth-of-type(even) .sticker {
+            rotate: -10deg;
+            animation-delay: -1.8s;
+        }
+
+        @keyframes bob {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -5px; }
+        }
+
+        /* 본문 글씨 강조에 형광펜 */
+        .big {
+            display: inline;
+            background: linear-gradient(transparent 60%, var(--cheese-light) 60%);
+            padding: 0 4px;
+        }
+
+        /* 태그: 파스텔 젤리 */
+        .tags li {
+            border-color: var(--line);
+            box-shadow: 0 4px 0 var(--line);
+        }
+
+        .tags li:nth-child(1) { background: var(--lilac); }
+        .tags li:nth-child(2) { background: var(--peach); }
+        .tags li:nth-child(3) { background: var(--mint); }
+
+        .tags li:hover { box-shadow: 0 7px 0 var(--line); }
+
+        /* 슬라이드·사진 테두리도 부드럽게 */
+        .slides,
+        .pic,
+        .dream-art {
+            border-color: var(--line);
+            border-radius: 20px;
+            box-shadow: 0 6px 0 var(--cheese-light), 0 16px 26px -14px rgba(107, 84, 70, 0.45);
+        }
+
+        .slide figcaption {
+            border-color: var(--line);
+            box-shadow: 0 4px 10px -4px rgba(43, 37, 34, 0.35);
+        }
+
+        .slider .nav,
+        .dots button {
+            border-color: var(--line);
+        }
+
+        .photos figure {
+            border-color: var(--line);
+        }
+
+        /* 푸터 */
+        footer {
+            padding-top: 36px;
+        }
+
+        footer .thanks {
+            display: inline-block;
+            margin: 10px 0 6px;
+            padding: 8px 22px;
+            font-family: var(--round);
+            font-size: 1.1rem;
+            color: var(--tuxedo);
+            background: var(--white);
+            border: 2px dashed var(--cheese);
+            border-radius: 999px;
+        }
+
+        /* ---------- MBTI ---------- */
+        .mbti {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-around;
+            gap: 24px;
+            text-align: center;
+        }
+
+        .mbti-letters {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .mbti-letters li {
+            display: grid;
+            place-items: center;
+            width: 64px;
+            padding: 10px 0 8px;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 5px 0 var(--cheese-light);
+            animation: bob 3.2s ease-in-out infinite;
+        }
+
+        .mbti-letters li:nth-child(2) { animation-delay: -0.8s; background: var(--peach); }
+        .mbti-letters li:nth-child(3) { animation-delay: -1.6s; background: var(--lilac); }
+        .mbti-letters li:nth-child(4) { animation-delay: -2.4s; background: var(--mint); }
+
+        .mbti-letters b {
+            font-family: var(--round);
+            font-weight: 400;
+            font-size: 2rem;
+            line-height: 1.1;
+            color: var(--cheese-dark);
+        }
+
+        .mbti-letters span {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+        }
+
+        .mbti-type .sub {
+            margin-top: 12px;
+        }
+
+        .mbti-ask {
+            font-family: var(--round);
+            font-size: 1.4rem;
+        }
+
+        .test-btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 10px 26px;
+            font-family: var(--round);
+            font-size: 1.1rem;
+            color: var(--tuxedo);
+            text-decoration: none;
+            background: linear-gradient(180deg, #ffd08a 0%, var(--cheese) 100%);
+            border: 2px solid var(--line);
+            border-radius: 999px;
+            box-shadow: 0 5px 0 var(--line), 0 14px 22px -10px rgba(204, 116, 36, 0.6);
+            cursor: var(--paw-hover), pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .test-btn span {
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .test-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 var(--line), 0 18px 26px -10px rgba(204, 116, 36, 0.6);
+        }
+
+        .test-btn:hover span {
+            transform: translateX(4px);
+        }
+
+        .test-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--line);
+        }
+
+        /* INTJ 설명 펼치기 */
+        .intj-btn {
+            margin-top: 10px;
+            padding: 6px 18px;
+            font-family: var(--round);
+            font-size: 1rem;
+            color: var(--tuxedo);
+            background: var(--white);
+            border: 2px dashed var(--cheese);
+            border-radius: 999px;
+            cursor: var(--paw-hover), pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .intj-btn span {
+            display: inline-block;
+            transition: transform 0.25s;
+        }
+
+        .intj-btn:hover {
+            background: var(--cheese-light);
+            transform: translateY(-2px);
+        }
+
+        .intj-btn[aria-expanded="true"] span {
+            transform: rotate(180deg);
+        }
+
+        .intj-info {
+            flex-basis: 100%;
+            text-align: left;
+            padding: 16px 20px;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 5px 0 var(--cheese-light);
+            animation: pop-in 0.35s ease;
+        }
+
+        .intj-title {
+            font-family: var(--round);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .intj-info ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 8px 18px;
+        }
+
+        .intj-info li {
+            padding: 8px 12px;
+            background: var(--cream);
+            border-radius: 14px;
+            font-size: 0.95rem;
+        }
+
+        .intj-info li b {
+            display: block;
+            font-family: var(--round);
+            font-weight: 400;
+            color: var(--cheese-dark);
+        }
+
+        @keyframes pop-in {
+            from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* ================= 직선 지우기: 곡선 · 물결 · 살짝 기울기 ================= */
+
+        /* 카드: 네 모서리 둥근 정도를 서로 다르게 → 말랑한 젤리 모양 */
+        .card {
+            border-radius: 38px 30px 42px 28px / 32px 40px 30px 38px;
+            rotate: -1deg;
+        }
+
+        .card:nth-of-type(even) {
+            rotate: 1.2deg;
+            border-radius: 30px 40px 28px 42px / 40px 32px 38px 30px;
+        }
+
+        .card.wide {
+            rotate: -0.5deg;
+        }
+
+        .card:hover {
+            rotate: 0deg;
+        }
+
+        /* 줄 맞춰 서 있지 않게 짝수 카드는 살짝 아래로 */
+        main > .card:not(.wide) {
+            align-self: start;
+        }
+
+        main > .card:not(.wide):nth-of-type(even) {
+            margin-top: 34px;
+        }
+
+        /* 카드 머리: 아랫단이 동글동글 물결처럼 흘러내리게 */
+        .card h2 {
+            border-bottom: 0;
+            border-radius: 36px 28px 0 0 / 30px 38px 0 0;
+        }
+
+        .card:nth-of-type(even) h2 {
+            border-radius: 28px 38px 0 0 / 38px 30px 0 0;
+        }
+
+        .card h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -10px;
+            height: 11px;
+            background: radial-gradient(circle at 11px 0, var(--head) 10px, transparent 10.5px) 0 0 / 22px 11px repeat-x;
+            pointer-events: none;
+        }
+
+        .card .body {
+            padding-top: 28px;
+        }
+
+        /* 사진·그림 테두리도 비대칭으로 둥글게 */
+        .slides,
+        .pic,
+        .dream-art {
+            border-radius: 28px 20px 32px 22px / 22px 30px 24px 30px;
+        }
+
+        .pic {
+            rotate: 1.5deg;
+        }
+
+        .dream-art {
+            rotate: -1.5deg;
+        }
+
+        /* 섹션 제목·태그·MBTI 블록도 살짝씩 기울여 손으로 붙인 느낌 */
+        .section-title span {
+            rotate: -2deg;
+        }
+
+        .tags li:nth-child(odd) { rotate: -2deg; }
+        .tags li:nth-child(even) { rotate: 2deg; }
+
+        .mbti-letters li {
+            border-radius: 22px 18px 24px 16px / 18px 24px 16px 22px;
+        }
+
+        .mbti-letters li:nth-child(odd) { rotate: -4deg; }
+        .mbti-letters li:nth-child(even) { rotate: 4deg; }
+
+        .intj-info {
+            border-radius: 30px 22px 34px 24px / 24px 32px 22px 30px;
+        }
+
+        .intj-info li {
+            border-radius: 18px 12px 20px 14px;
+        }
+
+        .test-btn:not(:hover) {
+            rotate: -2deg;
+        }
+
+        /* 상단 소개 아래쪽을 물결로 */
+        header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 28px;
+            z-index: -1;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C30 0 50 0 80 12 C110 24 130 26 160 14 C190 2 210 2 240 14 V28 H0 Z' fill='%23fff8ec'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+            opacity: 0.85;
+        }
+
+        /* 구슬 가랜드도 직선 말고 출렁이게 */
+        .stripe {
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+            50% { transform: translateY(3px) rotate(0.4deg); }
+        }
+
+        /* ================= 멀미 방지: 움직임 줄이기 ================= */
+
+        /* 카드: 마우스를 따라 아주 살짝만 기울고(큰 카드일수록 덜), 3px만 떠오르게 */
+        .card,
+        .js .card.reveal {
+            transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        }
+
+        .card:hover {
+            --lift: 0px;
+            transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+            rotate: inherit;
+        }
+
+        .card:not(:nth-of-type(even)):hover { rotate: -1deg; }
+        .card:nth-of-type(even):hover { rotate: 1.2deg; }
+        .card.wide:hover { rotate: -0.5deg; }
+
+        .card:hover::before,
+        .card:hover::after {
+            transform: rotate(45deg);
+        }
+
+        /* 계속 둥실거리던 것들은 멈춤 */
+        .sticker,
+        .mbti-letters li,
+        .stripe {
+            animation: none;
+        }
+
+        /* INTJ 설명은 튀어나오지 않고 부드럽게 나타나기만 */
+        .intj-info {
+            animation: fade-in 0.3s ease;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 배경 빛도 더 천천히, 덜 움직이게 */
+        .bg-blobs span {
+            animation-duration: 40s;
+        }
+
+        @keyframes drift {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(14px, -10px) scale(1.04); }
+        }
+
+        /* ---------- 장래 희망 그림 → 현실 사진 팝업 ---------- */
+        .dream-art {
+            cursor: var(--paw-hover), pointer;
+            transition: filter 0.2s;
+        }
+
+        .dream-art:hover,
+        .dream-art:focus-visible {
+            filter: brightness(1.04) drop-shadow(0 0 6px rgba(242, 160, 61, 0.5));
+            outline: none;
+        }
+
+        .dream-hint {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+
+        .popup {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: rgba(43, 37, 34, 0.55);
+            animation: fade-in 0.25s ease;
+        }
+
+        .popup[hidden] {
+            display: none;
+        }
+
+        .popup-card {
+            position: relative;
+            width: min(440px, 100%);
+            padding: 14px 14px 12px;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 30px 24px 34px 26px / 26px 32px 24px 30px;
+            box-shadow: 0 8px 0 var(--cheese-light), 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .popup-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 20px 16px 22px 18px;
+        }
+
+        .popup-card figcaption {
+            margin-top: 10px;
+            font-family: var(--round);
+            font-size: 1.2rem;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 40px;
+            height: 40px;
+            font-size: 1.1rem;
+            color: var(--tuxedo);
+            background: var(--cheese);
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            box-shadow: 0 3px 0 var(--line);
+            cursor: var(--paw-hover), pointer;
+        }
+
+        /* 사진첩 폴라로이드 기울기를 제각각 */
+        .photos figure:nth-child(3) { transform: rotate(-1.5deg); }
+        .photos figure:nth-child(4) { transform: rotate(2deg); }
+        .photos figure:nth-child(5) { transform: rotate(-2.5deg); }
+
+        .photos figure:nth-child(3)::before {
+            background: rgba(233, 222, 250, 0.85);
+            transform: translateX(-50%) rotate(3deg);
+        }
+
+        .photos figure:nth-child(4)::before {
+            background: rgba(223, 243, 230, 0.9);
+            transform: translateX(-50%) rotate(-5deg);
+        }
+
+        .photos figure:nth-child(5)::before {
+            background: rgba(251, 217, 168, 0.85);
+            transform: translateX(-50%) rotate(2deg);
+        }
+
+        .photos figure:hover {
+            transform: rotate(0deg) translateY(-4px);
+        }
+
+        /* ---------- 사진첩: 폴라로이드 안에서 옆으로 넘기기 ---------- */
+        .photos .slider {
+            margin-top: 0;
+        }
+
+        .photos .slides {
+            border: 0;
+            border-radius: 10px;
+            box-shadow: none;
+        }
+
+        .photos .slide img {
+            height: auto;
+            aspect-ratio: 1 / 1;
+        }
+
+        .slide .slide-cap {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            padding: 2px 12px;
+            font-family: var(--round);
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid var(--line);
+            border-radius: 999px;
+        }
+
+        .photos .slider .nav {
+            top: 50%;
+            width: 34px;
+            height: 34px;
+            font-size: 1.2rem;
+        }
+
+        .photos .slider .prev { left: -8px; }
+        .photos .slider .next { right: -8px; }
+
+        .photos .dots {
+            margin-top: 10px;
+        }
+
+        .photos figcaption {
+            margin-top: 6px;
+        }
+
+        /* ---------- 사진 위 이름표: 작고 투명하게, 마우스를 올리면 사라져서 사진이 다 보이게 ---------- */
+        .slide figcaption,
+        .slide .slide-cap {
+            left: 8px;
+            bottom: 8px;
+            padding: 1px 10px;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1.5px solid rgba(90, 74, 66, 0.6);
+            box-shadow: none;
+            backdrop-filter: blur(4px);
+            transition: opacity 0.25s;
+        }
+
+        .slide figcaption small {
+            font-size: 0.7rem;
+        }
+
+        /* 마우스가 있는 기기: 평소엔 숨어 있다가 사진에 올리면 말풍선으로 뿅 */
+        @media (hover: hover) {
+            .slide figcaption,
+            .slide .slide-cap {
+                opacity: 0;
+                translate: 0 4px;
+                transition: opacity 0.25s, translate 0.25s;
+            }
+
+            .slide:hover figcaption,
+            .slide:hover .slide-cap,
+            .slider:hover .slide figcaption,
+            .slider:hover .slide .slide-cap,
+            .slider.show-cap .slide figcaption,
+            .slider.show-cap .slide .slide-cap {
+                opacity: 1;
+                translate: 0 0;
+            }
+        }
+
+        /* 말풍선 꼬리 */
+        .slide figcaption::after,
+        .slide .slide-cap::after {
+            content: "";
+            position: absolute;
+            left: 14px;
+            top: 100%;
+            border: 6px solid transparent;
+            border-top-color: rgba(255, 255, 255, 0.85);
+            border-bottom: 0;
+        }
+
+        .slide figcaption,
+        .slide .slide-cap {
+            bottom: 14px;
+            font-size: 0.9rem;
+            padding: 3px 12px;
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ---------- 태그: 고양이 귀 달린 말랑 버튼 ---------- */
+        .tags {
+            gap: 16px 12px;
+            margin-top: 6px;
+        }
+
+        .tags li {
+            --tag: var(--lilac);
+            --tag-deep: #c9b6f0;
+            position: relative;
+            padding: 0;
+            border: 2px solid var(--line);
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--tag) 70%);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 4px 0 var(--line);
+        }
+
+        .tags li.tag-cat { --tag: var(--peach); --tag-deep: #f6bf9c; }
+        .tags li.tag-dessert { --tag: var(--mint); --tag-deep: #a8dbb9; }
+
+        /* 고양이 귀 */
+        .tags li::before,
+        .tags li::after {
+            content: "";
+            position: absolute;
+            top: -7px;
+            z-index: -1;
+            width: 13px;
+            height: 13px;
+            background: var(--tag-deep);
+            border: 2px solid var(--line);
+            border-radius: 4px 1px;
+            rotate: 45deg;
+        }
+
+        .tags li::before { left: 16px; }
+        .tags li::after { right: 16px; }
+
+        .tags button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px 5px 6px;
+            font-family: var(--round);
+            font-size: 1rem;
+        }
+
+        /* 아이콘 동그라미 */
+        .tags .ico {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            font-size: 1rem;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            box-shadow: inset 0 -3px 0 var(--tag);
+        }
+
+        /* 사진 개수 배지 */
+        .tags .cnt {
+            display: grid;
+            place-items: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            font-size: 0.75rem;
+            color: var(--white);
+            background: var(--cocoa);
+            border-radius: 999px;
+        }
+
+        /* 지금 보고 있는 태그: 테두리 대신 발바닥 도장 */
+        .tags li.on {
+            outline: none;
+            background: linear-gradient(180deg, #ffffff 0%, var(--tag-deep) 75%);
+        }
+
+        .tags li.on .cnt {
+            background: var(--cheese-dark);
+        }
+
+        .tags li.on button::after {
+            content: "🐾";
+            position: absolute;
+            top: -12px;
+            right: -10px;
+            display: grid;
+            place-items: center;
+            width: 24px;
+            height: 24px;
+            font-size: 0.75rem;
+            background: var(--cheese);
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            rotate: 15deg;
+        }
+
+        /* ---------- 카드 제목: 글자만 얹지 않고 이름표 스티커처럼 ---------- */
+        .card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px 12px;
+            text-shadow: none;
+        }
+
+        /* 아이콘: 흰 동그라미 배지 */
+        .card h2 .h-ico {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            box-shadow: inset 0 -4px 0 var(--cheese-light), 0 3px 0 rgba(43, 37, 34, 0.25);
+            rotate: -8deg;
+        }
+
+        /* 제목 글자: 크림색 이름표 */
+        .card h2 .h-txt {
+            position: relative;
+            padding: 3px 18px 4px 14px;
+            font-size: 1.15rem;
+            color: var(--tuxedo);
+            background: var(--cream);
+            border: 2px solid var(--line);
+            border-radius: 6px 999px 999px 6px;
+            box-shadow: 0 3px 0 rgba(43, 37, 34, 0.25);
+            rotate: -1.5deg;
+        }
+
+        /* 이름표 끝의 작은 구멍(태그 느낌) */
+        .card h2 .h-txt::after {
+            content: "";
+            position: absolute;
+            right: 7px;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            translate: 0 -50%;
+            background: var(--head);
+            border: 1.5px solid var(--line);
+            border-radius: 50%;
+        }
+
+        .card.cheese h2 .h-ico {
+            box-shadow: inset 0 -4px 0 var(--peach), 0 3px 0 rgba(43, 37, 34, 0.25);
+        }
+
+        .card:nth-of-type(even) h2 .h-ico { rotate: 8deg; }
+        .card:nth-of-type(even) h2 .h-txt { rotate: 1.5deg; }
+
+        /* ---------- 상단 인사말 꾸미기 ---------- */
+        .hello-badge {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 2px 14px;
+            font-family: var(--round);
+            font-size: 1rem;
+            color: var(--white);
+            background: var(--cocoa);
+            border-radius: 999px 999px 999px 4px;
+            box-shadow: 0 3px 0 rgba(43, 37, 34, 0.25);
+            rotate: -4deg;
+        }
+
+        /* 모래 위에 콩콩 찍힌 발자국 (처음 한 번만 하나씩 나타남) */
+        .name-steps {
+            display: block;
+            width: 230px;
+            height: 30px;
+            margin: 0 auto;
+        }
+
+        .name-steps use {
+            animation: step-in 0.4s ease both;
+            animation-delay: calc(0.3s + var(--i) * 0.18s);
+        }
+
+        @keyframes step-in {
+            from { opacity: 0; }
+            to { opacity: 0.85; }
+        }
+
+        /* 말풍선: 점선 안쪽 테두리 + 양끝 발바닥 */
+        .tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+            padding: 10px 20px;
+            background:
+                linear-gradient(var(--white), var(--white)) padding-box,
+                linear-gradient(135deg, var(--cheese), var(--pink)) border-box;
+            border: 2.5px solid transparent;
+            outline: 2px dashed rgba(242, 160, 61, 0.45);
+            outline-offset: -8px;
+            box-shadow: 0 6px 0 var(--cheese-light), 0 16px 30px -12px rgba(204, 116, 36, 0.45);
+        }
+
+        .tagline::before {
+            border-left-color: var(--cheese);
+            border-top-color: var(--cheese);
+        }
+
+        .tag-paw {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .tag-paw:last-child {
+            scale: -1 1;
+        }
+
+        /* 한눈에 보는 나: 작은 칩 */
+        .hero-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+            list-style: none;
+        }
+
+        .hero-chips li {
+            padding: 4px 14px;
+            font-family: var(--round);
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--line);
+            border-radius: 999px;
+            box-shadow: 0 3px 0 var(--line);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-chips li:nth-child(1) { background: var(--peach); rotate: -3deg; }
+        .hero-chips li:nth-child(2) { background: var(--lilac); rotate: 2deg; }
+        .hero-chips li:nth-child(3) { background: var(--mint); rotate: -2deg; }
+        .hero-chips li:nth-child(4) { background: var(--cheese-light); rotate: 3deg; }
+
+        /* 움직임을 줄이고 싶은 사용자 배려 */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+                translate: none;
+            }
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+</head>
+<body>
+    <!-- 배경에 떠다니는 파스텔 빛 -->
+    <div class="bg-blobs" aria-hidden="true">
+        <span style="--w: 380px; --x: -8%; --y: 30%; --c: #fbd9a8; --t: 20s;"></span>
+        <span style="--w: 320px; --x: 70%; --y: 45%; --c: #f9c6cc; --t: 16s;"></span>
+        <span style="--w: 300px; --x: 20%; --y: 75%; --c: #e9defa; --t: 22s;"></span>
+        <span style="--w: 260px; --x: 80%; --y: 85%; --c: #dff3e6; --t: 18s;"></span>
+    </div>
+    <header>
+        <!-- 둥실둥실 떠다니는 장식 -->
+        <div class="floaties" aria-hidden="true">
+            <span style="--x: 12%; --y: 22%; --s: 2rem; --t: 6s;">🧶</span>
+            <span style="--x: 84%; --y: 18%; --s: 1.8rem; --t: 7s; --d: -2s;">🍰</span>
+            <span style="--x: 6%; --y: 70%; --s: 1.6rem; --t: 8s; --d: -4s;">🎮</span>
+            <span style="--x: 90%; --y: 66%; --s: 1.7rem; --t: 6.5s; --d: -1s;">🐟</span>
+            <span style="--x: 24%; --y: 50%; --s: 1.1rem; --t: 5s; --d: -3s;">⭐</span>
+            <span style="--x: 74%; --y: 44%; --s: 1.3rem; --t: 7.5s; --d: -5s;">🔬</span>
+            <span style="--x: 3%; --y: 40%; --s: 1.6rem; --t: 6.8s; --d: -1.5s;">🍓</span>
+            <span style="--x: 93%; --y: 40%; --s: 1.6rem; --t: 7.2s; --d: -3.5s;">🍮</span>
+            <span style="--x: 17%; --y: 84%; --s: 1.6rem; --t: 8.5s; --d: -2.5s;">🔭</span>
+            <span style="--x: 80%; --y: 84%; --s: 1.7rem; --t: 6.2s; --d: -4.5s;">🚀</span>
+            <span style="--x: 30%; --y: 8%; --s: 1.5rem; --t: 9s; --d: -6s;">🪐</span>
+            <span style="--x: 67%; --y: 9%; --s: 1.2rem; --t: 5.5s; --d: -2s;">💖</span>
+            <span style="--x: 1%; --y: 5%; --s: 2.8rem; --t: 10s; --d: -3s; opacity: 0.75;">☁️</span>
+        </div>
+        <div class="cats" aria-hidden="true">
+            <!-- 턱시도 고양이 마롱이 -->
+            <div class="cat"><svg viewBox="0 0 100 100">
+                <!-- 귀 -->
+                <path d="M17 48 L23 8 L47 30 Z" fill="#2b2522" stroke="#2b2522" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M83 48 L77 8 L53 30 Z" fill="#2b2522" stroke="#2b2522" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M24 38 L27 18 L39 30 Z" fill="#f4a3a8" stroke="#f4a3a8" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M76 38 L73 18 L61 30 Z" fill="#f4a3a8" stroke="#f4a3a8" stroke-width="3" stroke-linejoin="round"/>
+                <!-- 얼굴 -->
+                <ellipse cx="50" cy="60" rx="40" ry="34" fill="#2b2522"/>
+                <!-- 흰 무늬 -->
+                <path d="M50 36 Q46 50 42 58 Q26 64 20 76 Q28 94 50 94 Q72 94 80 76 Q74 64 58 58 Q54 50 50 36 Z" fill="#ffffff"/>
+                <!-- 눈 (연두빛 초록) -->
+                <circle cx="33" cy="56" r="8" fill="#a9c46c"/>
+                <circle cx="67" cy="56" r="8" fill="#a9c46c"/>
+                <ellipse cx="33" cy="57" rx="3.5" ry="5" fill="#2b2522"/>
+                <ellipse cx="67" cy="57" rx="3.5" ry="5" fill="#2b2522"/>
+                <circle cx="35" cy="54" r="2" fill="#ffffff"/>
+                <circle cx="69" cy="54" r="2" fill="#ffffff"/>
+                <!-- 볼터치 -->
+                <ellipse cx="35" cy="76" rx="6" ry="3.5" fill="#f4a3a8" opacity="0.8"/>
+                <ellipse cx="65" cy="76" rx="6" ry="3.5" fill="#f4a3a8" opacity="0.8"/>
+                <!-- 코와 입 -->
+                <ellipse cx="50" cy="70" rx="3.5" ry="2.5" fill="#e8909a"/>
+                <path d="M43 75 Q46.5 79 50 75 Q53.5 79 57 75" stroke="#2b2522" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg></div>
+            <!-- 치즈 고양이 누룽이 -->
+            <div class="cat"><svg viewBox="0 0 100 100">
+                <!-- 귀 -->
+                <path d="M17 48 L23 8 L47 30 Z" fill="#f2a03d" stroke="#f2a03d" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M83 48 L77 8 L53 30 Z" fill="#f2a03d" stroke="#f2a03d" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M24 38 L27 18 L39 30 Z" fill="#f4a3a8" stroke="#f4a3a8" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M76 38 L73 18 L61 30 Z" fill="#f4a3a8" stroke="#f4a3a8" stroke-width="3" stroke-linejoin="round"/>
+                <!-- 얼굴 -->
+                <ellipse cx="50" cy="60" rx="40" ry="34" fill="#f2a03d"/>
+                <!-- 이마 줄무늬 -->
+                <path d="M40 31 Q42 37 44 42 M50 28 L50 42 M60 31 Q58 37 56 42" stroke="#cc7424" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <!-- 볼 줄무늬 -->
+                <path d="M12 58 Q18 59 22 61 M12 66 Q17 66 21 67 M88 58 Q82 59 78 61 M88 66 Q83 66 79 67" stroke="#cc7424" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- 입 주변 -->
+                <ellipse cx="50" cy="77" rx="17" ry="12" fill="#fde6c8"/>
+                <!-- 눈 (노란빛 초록) -->
+                <circle cx="33" cy="56" r="8" fill="#c4c35c"/>
+                <circle cx="67" cy="56" r="8" fill="#c4c35c"/>
+                <ellipse cx="33" cy="57" rx="3.5" ry="5" fill="#2b2522"/>
+                <ellipse cx="67" cy="57" rx="3.5" ry="5" fill="#2b2522"/>
+                <circle cx="35" cy="54" r="2" fill="#ffffff"/>
+                <circle cx="69" cy="54" r="2" fill="#ffffff"/>
+                <!-- 볼터치 -->
+                <ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#f08a95" opacity="0.55"/>
+                <ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#f08a95" opacity="0.55"/>
+                <!-- 코와 입 (살구빛 코) -->
+                <ellipse cx="50" cy="71" rx="3.5" ry="2.5" fill="#e59272"/>
+                <path d="M43 76 Q46.5 80 50 76 Q53.5 80 57 76" stroke="#2b2522" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg></div>
+        </div>
+        <p class="hello-badge" aria-hidden="true">Hello! 👋</p>
+        <h1>안녕하세요, <span class="name">이다하</span>입니다</h1>
+        <svg class="name-steps" viewBox="0 0 230 30" aria-hidden="true">
+            <defs>
+                <!-- 모래에 찍힌 발자국 하나 (위쪽이 발가락) -->
+                <g id="sand-paw">
+                    <ellipse cx="0" cy="2.5" rx="4.6" ry="4" fill="#c9a27a"/>
+                    <ellipse cx="0" cy="3.2" rx="3.4" ry="2.9" fill="#b08660"/>
+                    <circle cx="-4.6" cy="-3" r="1.8" fill="#b08660" stroke="#c9a27a" stroke-width="0.8"/>
+                    <circle cx="-1.6" cy="-5.6" r="1.8" fill="#b08660" stroke="#c9a27a" stroke-width="0.8"/>
+                    <circle cx="1.6" cy="-5.6" r="1.8" fill="#b08660" stroke="#c9a27a" stroke-width="0.8"/>
+                    <circle cx="4.6" cy="-3" r="1.8" fill="#b08660" stroke="#c9a27a" stroke-width="0.8"/>
+                </g>
+            </defs>
+            <!-- 모래 바닥 -->
+            <path d="M0 22 C30 14 60 26 100 19 C140 12 180 25 230 17 L230 30 L0 30 Z" fill="#f3dcb8" opacity="0.55"/>
+            <use href="#sand-paw" transform="translate(14 9) rotate(90)" style="--i: 0;"/>
+            <use href="#sand-paw" transform="translate(42 21) rotate(90)" style="--i: 1;"/>
+            <use href="#sand-paw" transform="translate(70 9) rotate(90)" style="--i: 2;"/>
+            <use href="#sand-paw" transform="translate(98 21) rotate(90)" style="--i: 3;"/>
+            <use href="#sand-paw" transform="translate(126 9) rotate(90)" style="--i: 4;"/>
+            <use href="#sand-paw" transform="translate(154 21) rotate(90)" style="--i: 5;"/>
+            <use href="#sand-paw" transform="translate(182 9) rotate(90)" style="--i: 6;"/>
+            <use href="#sand-paw" transform="translate(210 21) rotate(90)" style="--i: 7;"/>
+        </svg>
+        <p class="tagline"><span class="tag-paw" aria-hidden="true">🐾</span>하루 한 발자국 앞으로 나아가자<span class="tag-paw" aria-hidden="true">🐾</span></p>
+        <ul class="hero-chips" aria-label="한눈에 보는 나">
+            <li>🐈 고양이 집사</li>
+            <li>🎮 게임 좋아함</li>
+            <li>🍰 디저트 러버</li>
+            <li>🧩 INTJ</li>
+        </ul>
+    </header>
+
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+        <h2 class="section-title"><span>✿ 저를 소개할게요 ✿</span><small>카드 속 사진은 옆으로 넘겨 볼 수 있어요</small></h2>
+
+        <section class="card reveal">
+            <span class="sticker" aria-hidden="true">💖</span>
+            <h2><span class="h-ico" aria-hidden="true">🐾</span><span class="h-txt">좋아하는 것들</span></h2>
+            <div class="body">
+                <ul class="tags">
+                    <li class="tag-game"><button type="button" data-go="likes" data-to="0"><span class="ico" aria-hidden="true">🎮</span><span class="txt">게임</span><span class="cnt" aria-label="사진 3장">3</span></button></li>
+                    <li class="tag-cat"><button type="button" data-go="likes" data-to="3"><span class="ico" aria-hidden="true">🐈</span><span class="txt">고양이</span><span class="cnt" aria-label="사진 1장">1</span></button></li>
+                    <li class="tag-dessert"><button type="button" data-go="likes" data-to="4"><span class="ico" aria-hidden="true">🍰</span><span class="txt">디저트</span><span class="cnt" aria-label="사진 1장">1</span></button></li>
+                </ul>
+                <div class="slider" id="likes" data-slider>
+                    <div class="slides">
+                        <figure class="slide" data-tag="0">
+                            <img src="images/lost-ark.png" style="object-fit: contain; background: #e2e2e2;" alt="로스트아크 캐릭터: 분홍 프릴 옷에 토끼 슬리퍼를 신고 장미 장식과 하트 지팡이를 든 모습">
+                            <figcaption>로스트아크 <small>게임</small></figcaption>
+                        </figure>
+                        <figure class="slide" data-tag="0">
+                            <img src="images/overwatch.webp" style="object-position: center 40%;" alt="오버워치 2 대표 이미지: 로고 아래 영웅들이 나란히 서 있는 모습">
+                            <figcaption>오버워치 <small>게임</small></figcaption>
+                        </figure>
+                        <figure class="slide" data-tag="0">
+                            <img src="images/petit-planet.png" style="object-position: center 30%;" alt="쁘띠플래닛 게임 화면: 레서판다 캐릭터 윈키가 인사하는 대화 장면">
+                            <figcaption>쁘띠플래닛 <small>게임</small></figcaption>
+                        </figure>
+                        <figure class="slide" data-tag="1">
+                            <img src="images/rose-cat.png" style="object-position: center 30%;" alt="분홍 장미를 입에 문 채 동그란 눈으로 바라보는 크림색 아기 고양이">
+                            <figcaption>고양이 🐾</figcaption>
+                        </figure>
+                        <figure class="slide" data-tag="2">
+                            <img src="images/meringue-roll.png" style="object-position: center 55%;" alt="딸기와 생크림이 가득 든 머랭롤 두 조각이 접시에 담긴 모습">
+                            <figcaption>머랭롤 <small>디저트</small></figcaption>
+                        </figure>
+                    </div>
+                    <button type="button" class="nav prev" aria-label="이전 사진">‹</button>
+                    <button type="button" class="nav next" aria-label="다음 사진">›</button>
+                    <div class="dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card cheese reveal" style="--delay: 0.12s;">
+            <span class="sticker" aria-hidden="true">🎤</span>
+            <h2><span class="h-ico" aria-hidden="true">⭐</span><span class="h-txt">My Idol</span></h2>
+            <div class="body">
+                <div class="slider" data-slider>
+                    <div class="slides">
+                        <figure class="slide">
+                            <img src="images/karina.png" alt="산타 드레스와 토끼 머리띠 차림으로 무대에서 노래하는 에스파 카리나">
+                            <figcaption>에스파 <small>카리나 ❤️</small></figcaption>
+                        </figure>
+                        <figure class="slide">
+                            <img src="images/seo-kangjoon.png" style="object-position: center 20%;" alt="흰 셔츠를 입고 턱을 괸 채 정면을 바라보는 배우 서강준">
+                            <figcaption>서강준 <small>배우</small></figcaption>
+                        </figure>
+                    </div>
+                    <button type="button" class="nav prev" aria-label="이전 사진">‹</button>
+                    <button type="button" class="nav next" aria-label="다음 사진">›</button>
+                    <div class="dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card cheese reveal">
+            <span class="sticker" aria-hidden="true">🧪</span>
+            <h2><span class="h-ico" aria-hidden="true">🔬</span><span class="h-txt">관심 있는 분야</span></h2>
+            <div class="body">
+                <p class="big">과학</p>
+                <p class="sub">과학관에 놀러 가는 걸 좋아해요.</p>
+                <div class="pic">
+                    <img src="images/science-museum.webp" style="object-position: center 60%;" alt="맑은 하늘 아래 국립중앙과학관 건물과 잔디 광장">
+                </div>
+            </div>
+        </section>
+
+        <section class="card reveal" style="--delay: 0.12s;">
+            <span class="sticker" aria-hidden="true">💼</span>
+            <h2><span class="h-ico" aria-hidden="true">🌱</span><span class="h-txt">장래 희망</span></h2>
+            <div class="body">
+                <p class="big">고양이와 함께하는 직장인</p>
+                <p class="sub">퇴근하면 고양이가 반겨 주는 하루를 꿈꿔요.</p>
+                <svg class="dream-art" viewBox="0 0 400 260" role="button" tabindex="0" aria-haspopup="dialog" aria-label="큰 눈의 귀여운 여자 직장인이 노트북 옆에서 치즈 고양이와 하트를 주고받는 그림. 누르면 현실 사진이 열려요">
+                    <!-- 배경 -->
+                    <rect width="400" height="260" fill="#fff8ec"/>
+                    <circle cx="140" cy="118" r="96" fill="#fde1e3" opacity="0.6"/>
+                    <!-- 가랜드 -->
+                    <path d="M14 18 Q110 46 210 18" stroke="#7a6a5d" stroke-width="2" fill="none"/>
+                    <path d="M34 24 l10 3 l-8 14 Z M64 31 l10 2 l-6 15 Z M96 35 l10 0 l-5 15 Z M128 35 l10 -1 l-4 15 Z M160 31 l10 -2 l-3 15 Z M190 24 l9 -3 l-2 15 Z" fill="#f2a03d" stroke="#2b2522" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- 창문 -->
+                    <rect x="262" y="20" width="110" height="74" rx="12" fill="#dff0fb" stroke="#2b2522" stroke-width="3"/>
+                    <line x1="317" y1="20" x2="317" y2="94" stroke="#2b2522" stroke-width="3"/>
+                    <line x1="262" y1="57" x2="372" y2="57" stroke="#2b2522" stroke-width="3"/>
+                    <circle cx="346" cy="38" r="9" fill="#fbd9a8"/>
+                    <path d="M278 44 q6 -8 14 -2 q6 -4 10 2 z" fill="#ffffff"/>
+                    <path class="spark" d="M244 40 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#f2a03d"/>
+                    <path class="spark s2" d="M382 110 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 l4.5 -1.5 z" fill="#f4a3a8"/>
+                    <!-- 책상 -->
+                    <rect x="14" y="210" width="372" height="14" rx="7" fill="#e0a062" stroke="#2b2522" stroke-width="3"/>
+                    <rect x="34" y="224" width="12" height="36" rx="3" fill="#e0a062" stroke="#2b2522" stroke-width="3"/>
+                    <rect x="354" y="224" width="12" height="36" rx="3" fill="#e0a062" stroke="#2b2522" stroke-width="3"/>
+                    <!-- 머그컵 -->
+                    <rect x="36" y="186" width="24" height="24" rx="6" fill="#ffffff" stroke="#2b2522" stroke-width="3"/>
+                    <path d="M60 192 q9 0 9 7 q0 7 -9 7" stroke="#2b2522" stroke-width="3" fill="none"/>
+                    <path d="M44 199 c-3 -4 3 -6 4 -2 c1 -4 7 -2 4 2 l-4 4 z" fill="#f4a3a8"/>
+                    <path class="steam" d="M42 180 q-4 -6 0 -12 M52 180 q4 -6 0 -12" stroke="#7a6a5d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- 직장인: 뒷머리 -->
+                    <path d="M80 112 C78 48 202 48 200 112 L204 170 Q190 180 176 168 L104 168 Q90 180 76 170 Z" fill="#4a3a33" stroke="#2b2522" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- 몸 (치즈색 가디건 + 사원증) -->
+                    <path d="M102 212 C102 182 118 164 140 164 C162 164 178 182 178 212 Z" fill="#f6b25a" stroke="#2b2522" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M126 166 L140 186 L154 166 Z" fill="#ffffff" stroke="#2b2522" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M130 168 L140 192 L150 168" stroke="#6f9fd8" stroke-width="2.5" fill="none"/>
+                    <rect x="132" y="190" width="16" height="13" rx="2.5" fill="#ffffff" stroke="#2b2522" stroke-width="2"/>
+                    <rect x="135" y="193" width="5" height="5" rx="1" fill="#f4a3a8"/>
+                    <!-- 얼굴 -->
+                    <ellipse cx="140" cy="116" rx="50" ry="46" fill="#fde2cf" stroke="#2b2522" stroke-width="3"/>
+                    <!-- 앞머리 -->
+                    <path d="M89 112 C86 70 118 58 140 60 C166 58 196 72 191 112 C184 98 174 90 164 87 C160 97 151 101 141 99 C133 93 124 89 116 91 C107 98 97 104 89 112 Z" fill="#4a3a33" stroke="#2b2522" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- 리본 -->
+                    <path d="M178 66 L166 54 L164 74 Z M178 66 L192 56 L192 76 Z" fill="#f4a3a8" stroke="#2b2522" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="178" cy="66" r="5" fill="#f08a95" stroke="#2b2522" stroke-width="2.5"/>
+                    <!-- 반짝이는 큰 눈 -->
+                    <ellipse cx="120" cy="124" rx="9" ry="11.5" fill="#3a2a24"/>
+                    <ellipse cx="160" cy="124" rx="9" ry="11.5" fill="#3a2a24"/>
+                    <circle cx="123.5" cy="119" r="3.8" fill="#ffffff"/>
+                    <circle cx="163.5" cy="119" r="3.8" fill="#ffffff"/>
+                    <circle cx="117" cy="129" r="1.8" fill="#ffffff"/>
+                    <circle cx="157" cy="129" r="1.8" fill="#ffffff"/>
+                    <!-- 볼터치, 입 -->
+                    <ellipse cx="106" cy="140" rx="9" ry="5" fill="#f4a3a8" opacity="0.85"/>
+                    <ellipse cx="174" cy="140" rx="9" ry="5" fill="#f4a3a8" opacity="0.85"/>
+                    <path d="M133 140 q3.5 4 7 0 q3.5 4 7 0" stroke="#2b2522" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- 노트북 (뒷면에 발바닥 스티커) -->
+                    <path d="M184 210 L196 150 L250 150 L240 210 Z" fill="#d7dae3" stroke="#2b2522" stroke-width="3" stroke-linejoin="round"/>
+                    <ellipse cx="219" cy="184" rx="7" ry="6" fill="#f4a3a8"/>
+                    <circle cx="211" cy="174" r="2.8" fill="#f4a3a8"/>
+                    <circle cx="217" cy="170" r="2.8" fill="#f4a3a8"/>
+                    <circle cx="224" cy="171" r="2.8" fill="#f4a3a8"/>
+                    <circle cx="229" cy="176" r="2.8" fill="#f4a3a8"/>
+                    <!-- 손 -->
+                    <circle cx="176" cy="206" r="7" fill="#fde2cf" stroke="#2b2522" stroke-width="2.5"/>
+                    <!-- 하트 -->
+                    <path class="heart" d="M252 118 c-4 -9 -18 -5 -11 4 l11 10 l11 -10 c7 -9 -7 -13 -11 -4 z" fill="#f08a95" stroke="#2b2522" stroke-width="2"/>
+                    <path class="heart h2" d="M232 96 c-3 -6 -12 -3 -7 3 l7 6 l7 -6 c5 -6 -4 -9 -7 -3 z" fill="#f4a3a8" stroke="#2b2522" stroke-width="2"/>
+                    <!-- 치즈 고양이 -->
+                    <path class="tail" d="M330 198 C356 196 362 172 350 158" stroke="#2b2522" stroke-width="15" fill="none" stroke-linecap="round"/>
+                    <path class="tail" d="M330 198 C356 196 362 172 350 158" stroke="#f2a03d" stroke-width="9" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="300" cy="188" rx="34" ry="24" fill="#f2a03d" stroke="#2b2522" stroke-width="3"/>
+                    <ellipse cx="300" cy="194" rx="16" ry="14" fill="#fde6c8"/>
+                    <path d="M272 132 L274 104 L294 120 Z M328 132 L326 104 L306 120 Z" fill="#f2a03d" stroke="#2b2522" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M277 124 L278 112 L287 120 Z M323 124 L322 112 L313 120 Z" fill="#f4a3a8"/>
+                    <ellipse cx="300" cy="148" rx="36" ry="31" fill="#f2a03d" stroke="#2b2522" stroke-width="3"/>
+                    <path d="M292 120 l2 9 M300 118 v10 M308 120 l-2 9" stroke="#cc7424" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M265 146 h9 M266 154 h8 M335 146 h-9 M334 154 h-8" stroke="#cc7424" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="300" cy="161" rx="14" ry="10" fill="#fde6c8"/>
+                    <ellipse cx="286" cy="148" rx="6.5" ry="8" fill="#3a2a24"/>
+                    <ellipse cx="314" cy="148" rx="6.5" ry="8" fill="#3a2a24"/>
+                    <circle cx="288.5" cy="144.5" r="2.8" fill="#ffffff"/>
+                    <circle cx="316.5" cy="144.5" r="2.8" fill="#ffffff"/>
+                    <circle cx="284" cy="152" r="1.3" fill="#ffffff"/>
+                    <circle cx="312" cy="152" r="1.3" fill="#ffffff"/>
+                    <ellipse cx="276" cy="160" rx="6" ry="3.5" fill="#f08a95" opacity="0.6"/>
+                    <ellipse cx="324" cy="160" rx="6" ry="3.5" fill="#f08a95" opacity="0.6"/>
+                    <path d="M297 157 h6 l-3 3 z" fill="#e59272" stroke="#e59272" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M294 163 q3 3 6 0 q3 3 6 0" stroke="#2b2522" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <!-- 앞발 (하나는 하트 쪽으로) -->
+                    <ellipse cx="312" cy="208" rx="10" ry="6" fill="#fde6c8" stroke="#2b2522" stroke-width="2.5"/>
+                    <ellipse cx="270" cy="184" rx="7" ry="9" transform="rotate(-35 270 184)" fill="#fde6c8" stroke="#2b2522" stroke-width="2.5"/>
+                </svg>
+                <p class="dream-hint">👆 그림을 눌러 보세요</p>
+            </div>
+        </section>
+
+        <section class="card cheese wide reveal">
+            <span class="sticker" aria-hidden="true">🧠</span>
+            <h2><span class="h-ico" aria-hidden="true">🧩</span><span class="h-txt">MBTI</span></h2>
+            <div class="body mbti">
+                <div class="mbti-type">
+                    <ul class="mbti-letters">
+                        <li><b>I</b><span>내향</span></li>
+                        <li><b>N</b><span>직관</span></li>
+                        <li><b>T</b><span>사고</span></li>
+                        <li><b>J</b><span>판단</span></li>
+                    </ul>
+                    <p class="sub">저는 <strong>INTJ</strong>예요!</p>
+                    <button type="button" class="intj-btn" aria-expanded="false" aria-controls="intj-info">INTJ 유형은? <span aria-hidden="true">▾</span></button>
+                </div>
+                <div class="intj-info" id="intj-info" hidden>
+                    <p class="intj-title">🧠 INTJ, 계획 세우기를 좋아하는 전략가</p>
+                    <ul>
+                        <li><b>🗺️ 계획파</b> 목표를 정하면 차근차근 계획을 세워서 끝까지 해내요.</li>
+                        <li><b>🔍 호기심</b> "왜 그럴까?"가 궁금해서 깊이 파고드는 걸 좋아해요.</li>
+                        <li><b>🧩 논리적</b> 감정보다 이유와 근거를 따져 보고 결정하는 편이에요.</li>
+                        <li><b>🏠 혼자만의 시간</b> 조용히 충전하는 시간이 꼭 필요해요. 친해지면 의외로 다정해요!</li>
+                    </ul>
+                </div>
+                <div class="mbti-cta">
+                    <p class="mbti-ask">나랑 잘 맞을까? 🤔</p>
+                    <p class="sub">내 MBTI도 궁금하다면 검사해 보세요.</p>
+                    <a class="test-btn" href="https://www.16personalities.com/ko/%EB%AC%B4%EB%A3%8C-%EC%84%B1%EA%B2%A9-%EC%9C%A0%ED%98%95-%EA%B2%80%EC%82%AC" target="_blank" rel="noopener noreferrer">테스트 하러 가기 <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="card wide reveal">
+            <span class="sticker" aria-hidden="true">🐟</span>
+            <h2><span class="h-ico" aria-hidden="true">🐈</span><span class="h-txt">고양이 사진첩</span></h2>
+            <div class="body">
+                <div class="photos">
+                    <figure>
+                        <div class="slider" data-slider aria-label="마롱이 사진">
+                            <div class="slides">
+                            <div class="slide">
+                                <img src="images/tuxedo-cat.png" style="object-position: center top;" alt="의자 위에 앉아 있는 턱시도 고양이 마롱이">
+                                <p class="slide-cap">의자 위 마롱이</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/marong-2.png" style="object-position: center 40%;" alt="한쪽 눈을 찡긋 감고 윙크하는 마롱이">
+                                <p class="slide-cap">윙크 마롱이 😉</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/marong-3.png" style="object-position: center 35%;" alt="카메라에 얼굴을 바짝 들이민 마롱이">
+                                <p class="slide-cap">코 들이밀기 마롱이 👃</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/marong-4.png" style="object-position: center 35%;" alt="고개를 살짝 기울이고 바라보는 마롱이">
+                                <p class="slide-cap">갸웃 마롱이 🤍</p>
+                            </div>
+                            </div>
+                            <button type="button" class="nav prev" aria-label="이전 사진">‹</button>
+                            <button type="button" class="nav next" aria-label="다음 사진">›</button>
+                            <div class="dots"></div>
+                        </div>
+                        <figcaption>마롱이 🖤🤍</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="slider" data-slider aria-label="누룽이 사진">
+                            <div class="slides">
+                            <div class="slide">
+                                <img src="images/cheese-cat.png" style="object-position: center;" alt="카메라를 바라보는 치즈 고양이 누룽이">
+                                <p class="slide-cap">빤히 누룽이 👀</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/nurung-2.png" style="object-position: center 45%;" alt="턱을 쓰다듬어 주자 눈을 감고 행복해하는 누룽이">
+                                <p class="slide-cap">누룽이 반죽 😌</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/nurung-3.png" style="object-position: center 75%;" alt="이불 위에 배를 드러내고 거꾸로 발라당 누운 누룽이">
+                                <p class="slide-cap">발라당 누룽이 🙃</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/nurung-4.png" style="object-position: center 30%;" alt="컴퓨터 책상 위에 얌전히 앉아 있는 누룽이">
+                                <p class="slide-cap">책상 점령 누룽이 🧐</p>
+                            </div>
+                            </div>
+                            <button type="button" class="nav prev" aria-label="이전 사진">‹</button>
+                            <button type="button" class="nav next" aria-label="다음 사진">›</button>
+                            <div class="dots"></div>
+                        </div>
+                        <figcaption>누룽이 🧡</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 장래 희망 그림을 누르면 뜨는 사진 -->
+    <div class="popup" id="dream-popup" role="dialog" aria-modal="true" aria-label="장래 희망의 현실" hidden>
+        <figure class="popup-card">
+            <img src="images/dream-reality.webp" alt="자막에 '지금 거의 거렁뱅이예요'라고 적힌 예능 방송 장면">
+            <figcaption>꿈은 직장인... 현실은? 😂</figcaption>
+            <button type="button" class="popup-close" aria-label="닫기">✕</button>
+        </figure>
+    </div>
+
+    <div class="stripe" aria-hidden="true"></div>
+
+    <footer>
+        <p class="paws" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span></p>
+        <p class="thanks">놀러 와 줘서 고마워요 💛</p>
+        <p>© 2026 이다하</p>
+    </footer>
+
+    <script>
+        // 스크롤해서 화면에 들어온 카드를 스르륵 보여 준다
+        const revealItems = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealItems.forEach((item) => observer.observe(item));
+        } else {
+            revealItems.forEach((item) => item.classList.add("show"));
+        }
+
+        // 옆으로 넘기는 슬라이드: 화살표, 점, 손가락으로 밀기
+        document.querySelectorAll("[data-slider]").forEach((slider) => {
+            const track = slider.querySelector(".slides");
+            const slides = [...track.children];
+            const prev = slider.querySelector(".prev");
+            const next = slider.querySelector(".next");
+            const dotsBox = slider.querySelector(".dots");
+            const tagItems = slider.id
+                ? [...document.querySelectorAll(`[data-go="${slider.id}"]`)].map((b) => b.closest("li"))
+                : [];
+
+            const dots = slides.map((_, i) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.setAttribute("aria-label", `${i + 1}번째 사진`);
+                dot.addEventListener("click", () => goTo(i));
+                dotsBox.appendChild(dot);
+                return dot;
+            });
+
+            function current() {
+                return Math.round(track.scrollLeft / track.clientWidth);
+            }
+
+            function goTo(i) {
+                track.scrollTo({ left: i * track.clientWidth });
+            }
+
+            function update() {
+                const i = current();
+                dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+                prev.disabled = i === 0;
+                next.disabled = i === slides.length - 1;
+                const tag = slides[i].dataset.tag;
+                tagItems.forEach((li, k) => li.classList.toggle("on", String(k) === tag));
+            }
+
+            // 화살표·점을 누르면 넘어간 사진의 말풍선을 잠깐 보여 준다
+            let capTimer;
+            function flashCaption() {
+                slider.classList.add("show-cap");
+                clearTimeout(capTimer);
+                capTimer = setTimeout(() => slider.classList.remove("show-cap"), 1800);
+            }
+
+            prev.addEventListener("click", () => { goTo(current() - 1); flashCaption(); });
+            next.addEventListener("click", () => { goTo(current() + 1); flashCaption(); });
+            dots.forEach((dot) => dot.addEventListener("click", flashCaption));
+            track.addEventListener("scroll", () => requestAnimationFrame(update));
+            slider._goTo = goTo;
+            update();
+        });
+
+        // 태그를 누르면 그 사진으로 넘어간다
+        document.querySelectorAll("[data-go]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const slider = document.getElementById(btn.dataset.go);
+                slider._goTo(Number(btn.dataset.to));
+            });
+        });
+
+        // "INTJ 유형은?" 버튼: 설명 펼치기/접기
+        const intjBtn = document.querySelector(".intj-btn");
+        const intjInfo = document.getElementById("intj-info");
+        intjBtn.addEventListener("click", () => {
+            const open = intjBtn.getAttribute("aria-expanded") === "true";
+            intjBtn.setAttribute("aria-expanded", String(!open));
+            intjInfo.hidden = open;
+        });
+
+        // 장래 희망 그림을 누르면 현실 사진 팝업 열기 / 닫기
+        const dreamArt = document.querySelector(".dream-art");
+        const dreamPopup = document.getElementById("dream-popup");
+        const popupClose = dreamPopup.querySelector(".popup-close");
+
+        function openDream() {
+            dreamPopup.hidden = false;
+            popupClose.focus();
+        }
+
+        function closeDream() {
+            dreamPopup.hidden = true;
+            dreamArt.focus();
+        }
+
+        dreamArt.addEventListener("click", openDream);
+        dreamArt.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openDream();
+            }
+        });
+        popupClose.addEventListener("click", closeDream);
+        dreamPopup.addEventListener("click", (event) => {
+            if (event.target === dreamPopup) closeDream();
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !dreamPopup.hidden) closeDream();
+        });
+
+        // 카드가 마우스를 따라 살짝 기운다. 큰 카드일수록 덜 기울어서 울렁거리지 않게
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!calm) {
+            document.querySelectorAll(".card").forEach((card) => {
+                card.addEventListener("pointermove", (event) => {
+                    const box = card.getBoundingClientRect();
+                    // 최대 기울기: 보통 카드 약 2도, 넓은 카드 약 1도
+                    const maxDeg = Math.min(2.2, 900 / Math.max(box.width, box.height));
+                    const x = (event.clientX - box.left) / box.width - 0.5;
+                    const y = (event.clientY - box.top) / box.height - 0.5;
+                    card.style.setProperty("--ry", (x * 2 * maxDeg).toFixed(2) + "deg");
+                    card.style.setProperty("--rx", (y * -2 * maxDeg).toFixed(2) + "deg");
+                });
+
+                card.addEventListener("pointerleave", () => {
+                    card.style.setProperty("--ry", "0deg");
+                    card.style.setProperty("--rx", "0deg");
+                });
+            });
+        }
+    </script>
+</body>
+</html>
