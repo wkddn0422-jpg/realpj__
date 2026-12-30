@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>누구를 만나볼래요?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Jua&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100svh; padding: 32px clamp(20px, 5vw, 72px); background: #dcdad4; color: #161616;
+    font-family: Jua, "Malgun Gothic", sans-serif; word-break: keep-all; overflow-x: clip;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 6vw, 96px);
+  }
+  h1 { font: 400 clamp(38px, 5.6vw, 84px)/1.15 "Bagel Fat One", Jua, sans-serif; }
+  .names { list-style: none; padding: 0; margin-top: 36px; max-width: 420px; }
+  .names li { border-bottom: 4px solid #161616; }
+  .names li:first-child { border-top: 4px solid #161616; }
+  .names a, .names span { display: block; padding: 13px 6px; color: inherit; text-decoration: none; font-size: 26px; line-height: 1.3; transition: background .15s, padding .15s; }
+  .names span { color: #65625b; }
+  .names .on { background: #ffd22e; padding-left: 18px; }
+
+  .photo { position: relative; width: min(calc((100svh - 64px) * .7474), 46vw); min-width: 320px; aspect-ratio: 580 / 776; background: #fff; box-shadow: 0 0 0 14px #fffdf6, 0 10px 26px 12px rgba(0, 0, 0, .2); }
+  .photo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .dim { fill: #161616; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .active .dim { opacity: .55; }
+  /* 고른 사람만 스티커처럼 떠오른다 */
+  .cut { opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: 50% 100%; transition: transform .2s cubic-bezier(.3, 1.6, .6, 1), opacity .12s; }
+  .cut.on { opacity: 1; transform: scale(1.03); }
+  .cut path { fill: #fff; stroke: #fff; stroke-width: 11; stroke-linejoin: round; }
+  .hit { fill: transparent; pointer-events: all; }
+  .photo a { cursor: pointer; outline: none; }
+  .tag {
+    position: absolute; z-index: 1; transform: translate(-50%, -100%) scale(.6); transform-origin: 50% 100%; opacity: 0; pointer-events: none;
+    padding: 8px 18px 9px; border: 4px solid #161616; border-radius: 18px; background: #ffd22e; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.25; text-align: center; white-space: nowrap;
+    transition: transform .18s cubic-bezier(.3, 1.6, .6, 1), opacity .12s;
+  }
+  .tag.soon { background: #fffdf6; }
+  .tag.on { opacity: 1; transform: translate(-50%, -100%); }
+  :focus-visible { outline: 4px solid #2743ff; outline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    body { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 34px; padding: 30px 24px 40px; }
+    .intro { display: contents; }
+    h1 { order: 1; text-align: center; font-size: clamp(34px, 10vw, 60px); }
+    .photo { order: 2; width: min(100%, 460px); min-width: 0; box-shadow: 0 0 0 9px #fffdf6, 0 8px 20px 8px rgba(0, 0, 0, .2); }
+    .names { order: 3; width: 100%; margin-top: 0; }
+  }
+  /* 손가락으로 볼 때는 마우스를 올릴 수 없으니 이름표를 처음부터 보여준다 */
+  @media (hover: none) {
+    .tag { opacity: 1; transform: translate(-50%, -100%); padding: 3px 10px 4px; border-width: 3px; border-radius: 12px; font-size: 15px; }
+    .tag small { display: none; }
+  }
+  .tag small { font-size: .72em; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>누구를<br>만나볼래요?</h1>
+    <ul class="names" id="names"></ul>
+  </div>
+  <div class="photo" id="photo">
+    <svg viewBox="0 0 580 776" role="group" aria-label="정장을 입고 포즈를 잡은 네 사람. 누르면 자기소개로 이동">
+      <defs id="defs"></defs>
+      <image href="team.webp" width="580" height="776"/>
+      <rect class="dim" width="580" height="776"/>
+      <g id="cuts"></g>
+      <g id="hits"></g>
+    </svg>
+  </div>
+
+<script>
+/* ===== 여기만 고치면 돼요: 사진 왼쪽 사람부터 순서대로 ===== */
+const PEOPLE = [
+  { name: "진혁",   link: "jinhyuk/insa-builder-note-v2.html" },
+  { name: "준비 중", link: "" },                     // 페이지가 생기면 이름과 링크를 적는다
+  { name: "이다하", link: "daha/insa.html" },
+  { name: "장우",   link: "jangwoo/start.html" }
+];
+
+/* 사진 속 네 사람의 윤곽과 이름표 자리 (왼쪽부터) */
+const SHAPES = [
+  { tag: [140, 184], d: "M111 218L117 200 132 191 150 191 166 201 170 222 163 248 160 264 178 284 188 320 190 380 200 478 202 512 168 552 158 612 184 654 184 676 152 679 124 654 116 606 92 598 94 500 98 416 80 410 94 372 60 346 68 316 92 278 124 264 114 242Z" },
+  { tag: [236, 148], d: "M205 186L212 164 232 155 252 160 262 176 262 202 256 226 280 244 285 290 270 308 268 345 250 408 238 428 192 466 190 380 188 320 178 284 166 270 182 248 212 230Z" },
+  { tag: [318, 190], d: "M286 226L294 204 316 196 338 205 346 236 344 262 384 266 394 310 384 346 292 352 264 334 272 288 300 268 290 250ZM290 384L350 356 384 358 330 414 292 464 232 540 180 602 172 638 156 604 164 586 228 494 238 460 246 420 262 384Z" },
+  { tag: [456, 134], d: "M410 184L416 156 446 142 480 148 495 176 496 228 550 264 555 330 536 430 516 500 490 512 484 542 456 536 446 506 432 520 428 604 498 690 502 738 462 752 454 716 376 624 360 506 318 524 268 552 226 642 226 710 160 727 118 716 126 702 186 674 230 544 292 466 330 414 384 360 346 358 288 386 230 380 226 356 262 334 292 352 384 346 400 298 424 262 442 252 420 226Z" }
+];
+
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const make = (tag, attrs, parent, ns) => {
+  const n = ns ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  parent.append(n);
+  return n;
+};
+PEOPLE.forEach(({ name, link }, i) => {
+  const { d, tag: [x, y] } = SHAPES[i];
+  const label = link ? name + " 자기소개 보러가기" : "아직 준비 중이에요";
+
+  make("path", { d }, make("clipPath", { id: "c" + i }, $("defs"), 1), 1);
+  const cut = make("g", { class: "cut" }, $("cuts"), 1);
+  make("path", { d }, cut, 1);
+  make("image", { href: "team.webp", width: 580, height: 776, "clip-path": `url(#c${i})` }, cut, 1);
+
+  const hit = link ? make("a", { href: link, "aria-label": label }, $("hits"), 1) : $("hits");
+  const area = make("path", { d, class: "hit" }, hit, 1);
+
+  const tag = make("div", { class: link ? "tag" : "tag soon", "aria-hidden": "true", style: `left:${x / 5.8}%; top:${y / 7.76}%` }, $("photo"));
+  tag.textContent = name;
+  if (link) { tag.append(document.createElement("br")); make("small", {}, tag).textContent = "자기소개 보러가기"; }
+
+  const row = make(link ? "a" : "span", link ? { href: link } : {}, make("li", {}, $("names")));
+  row.textContent = name;
+
+  const show = on => {
+    [cut, tag, row].forEach(n => n.classList.toggle("on", on));
+    $("photo").classList.toggle("active", on);
+  };
+  [area, row].forEach(n => { n.addEventListener("pointerenter", () => show(true)); n.addEventListener("pointerleave", () => show(false)); });
+  [hit, row].forEach(n => { if (link) { n.addEventListener("focus", () => show(true)); n.addEventListener("blur", () => show(false)); } });
+});
+// 뒤로 가기로 돌아왔을 때 고른 표시가 남지 않게
+addEventListener("pageshow", () => document.querySelectorAll(".on, .active").forEach(n => n.classList.remove("on", "active")));
+</script>
+</body>
+</html>
